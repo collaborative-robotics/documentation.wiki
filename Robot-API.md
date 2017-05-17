@@ -12,11 +12,11 @@ The initial use cases were motivated by the Raven II and da Vinci Research Kit (
 
 General concepts:
 * Support querying a measured value or a commanded (desired) value, where appropriate
+* Each status can be encoded as a byte with 3 defined values: '0' (false, off), '1' (true, on), or '?' (unknown, unsupported)
 
 ## Robot Status Commands
 
 General concepts:
-* Each status can be encoded as a byte with 3 defined values: '0' (false, off), '1' (true, on), or '?' (unknown, unsupported)
 
 ## Robot Motion Commands
 
