@@ -28,12 +28,13 @@ For medical robots like the Raven or the da Vinci, the last part of the kinemati
   * Method to engage?  None, position or effort based?
 
 ## Questions:
- * Should we separate the end effector from the kinematic chain, i.e. treat the gripper as a "third" robot attached.   The dVRK started with a single data structure for <arm_3dof + tool_3dof + jaw>.  When adding the 5 mm tools, dVRK needed to handle the 7 actuators differently because the tool actually has 8 dofs (under actuated with some equality constraints).   Currently we have:
+ * Should we separate the end effector from the kinematic chain, i.e. treat the gripper as a "third" robot attached at the end of <arm + tool>.   The dVRK started with a single data structure/joint aPI for _<arm_3dof + tool_3dof + jaw>_.  When adding the 5 mm tools, dVRK needed to handle the 7 actuators differently because the tool actually has 8 dos (under actuated with some equality constraints, see below).   Currently we have:
    * Lowest level IO converts actuators to joints so we can control efforts on joints
    * PID has 7 active joints
    * Arm class breaks the 7 joints into group of joints for kinematics and joint(s) for end effector
-     * From the user API, two sets of commands, one to drive the kinematic joints (either in cartesian or joint space) and one for the end effector
+     * From the user API, two sets of commands, one to drive the kinematic joints (either in cartesian or joint space) and one for the end effector so dVRK now has _<arm_3dof + tool_3dof>_ and _<jaw>_.   For 5mm tools API exposes _<arm_3dof + tool_5dof>_ and _<jaw>_.
      * Also from API, size of jacobian now matches size of joints for kinematics
+     * To note, RViz allows to create kinematic chains with joint values published by different topics so this works without hack
      * In future dVRK implementation, hope to be able to control jaw and kinematic differently (i.e. position vs. effort)
  * Separation of kinematic chain and tool effector was required for the dVRK to support 5mm/snake like tools (https://www.intuitivesurgical.com/products/instruments/images/5mm_Maryland_Dissector.jpg).   These tools have 5 joints in the wrist but only 3 actuators.  Parameters provided by ISI lead to the following mapping:
    * Actuator to PID joints: <a3, a4, a5> to <roll, pitch, yaw> (note, <a0, a1, a2> are used for the "arm", <a6> for the jaws)
