@@ -38,11 +38,11 @@ For medical robots like the Raven or the da Vinci, the last part of the kinemati
 ## Questions:
 
 ### End effector
-Should we separate the end effector from the kinematic chain, i.e. treat the gripper as a "third" robot attached at the end of < arm + tool >.   The dVRK started with a single data structure/joint aPI for _< arm_3dof + tool_3dof + jaw >_.  When adding the 5 mm tools, dVRK needed to handle the 7 actuators differently because the tool actually has 8 dos (under actuated with some equality constraints, see below).   Currently we have:
+Should we separate the end effector from the kinematic chain, i.e. treat the gripper as a "third" robot attached at the end of < arm + tool >.   The dVRK started with a single data structure/joint API for _< arm_3dof + tool_3dof + jaw >_.  When adding the 5 mm tools, dVRK needed to handle the 7 actuators differently because the tool actually has 8 dofs (under actuated with some equality constraints, see below).   Currently we have:
    * Lowest level IO converts actuators to joints so we can control efforts on joints
    * PID has 7 active joints
-   * Arm class breaks the 7 joints into group of joints for kinematics and joint(s) for end effector
-     * From the user API, two sets of commands, one to drive the kinematic joints (either in cartesian or joint space) and one for the end effector so dVRK now has _< arm_3dof + tool_3dof >_ and _< jaw >_.   For 5mm tools API exposes _< arm_3dof + tool_5dof >_ and _< jaw >_.
+   * Arm class breaks the 7 joints into groups of joints for kinematics and joint(s) for end effector
+     * From the user API, two sets of commands, one to drive the kinematic joints (either in cartesian or joint space) and one for the end effector so dVRK now has _< arm_3dof + tool_3dof >_ and _< jaw >_.   For 5mm tools the API exposes _< arm_3dof + tool_5dof >_ and _< jaw >_.
      * Also from API, size of jacobian now matches size of joints for kinematics
      * To note, RViz allows to create kinematic chains with joint values published by different topics so this works without hack
      * In future dVRK implementation, hope to be able to control jaw and kinematic differently (i.e. position vs. effort)
@@ -57,7 +57,7 @@ Separation of kinematic chain and tool effector was required for the dVRK to sup
    * Current dVRK implementation has a hard coded flag to indicate if the tools are 5mm/snake-like.  Can/should we have a generic implementation with another coupling matrix and joint names mapping?
 
 ### Under actuated tools
-How do we handle under actuated tools?  Fair amount of dVRK users develop 5 DOF tools and for now trick the system by creating a dummy joint/link so that the IK can find a solution, then drive an actuator that is not connected to anything (using a coupling ratio very small so the actuator barely moves).
+How do we handle under actuated tools?  A fair number of dVRK users develop 5 DOF tools and for now trick the system by creating a dummy joint/link so that the IK can find a solution, then drive an actuator that is not connected to anything (using a very small coupling ratio so the actuator barely moves).
 
 ### Deliverable
 Should we set a deliverable goal to drive this development, e.g. given two tool definition files (8mm PSM and 5mm PSM), have working tele-op demo of dVRK PSM (JHU), Raven (UW) and Gazebo/RViz (WPI)?   JHU has tested RViz but model of wrist joints are crude for 5mm tools.
