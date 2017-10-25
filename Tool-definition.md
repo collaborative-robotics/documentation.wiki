@@ -52,9 +52,11 @@ Should we separate the end effector from the kinematic chain, i.e. treat the gri
 ### Tools with "virtual" joints (kinematic constraints)
 Separation of kinematic chain and tool effector was required for the dVRK to support 5mm/snake like tools (https://www.intuitivesurgical.com/products/instruments/images/5mm_Maryland_Dissector.jpg).   These tools have 5 joints in the wrist but only 3 actuators.  Parameters provided by ISI lead to the following mapping:
    * Actuator to PID joints: < a3, a4, a5 > to < roll, pitch, yaw > (note, < a0, a1, a2 > are used for the "arm", < a6 > for the jaws)
-   * PID joints to kinematic joints: < roll, pitch, yaw > to < roll, pitch/2, yaw/2, yaw/2, pitch/2 >.   Kinematics joints are used for FK and jacobians.  User API (ROS topics) show joint state with 8 values (position, velocity, effort).  See https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/devel/components/code/mtsIntuitiveResearchKitPSM.cpp#L233
+   * PID joints to kinematic joints: < roll, pitch, yaw > to < roll, pitch/2, yaw/2, yaw/2, pitch/2 >.   Kinematics joints <q0, ..., q7> are used for FK and jacobians (<q8> is for gripper).  User API (ROS topics) show joint state with 8 values (position, velocity, effort).  See https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/devel/components/code/mtsIntuitiveResearchKitPSM.cpp#L233
    * IK requires a constraint to enforce that q4 == q7 and q5 == q6.  See https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/devel/components/code/mtsIntuitiveResearchKitPSM.cpp#L306 and https://github.com/jhu-dvrk/sawIntuitiveResearchKit/blob/devel/components/code/robManipulatorPSMSnake.cpp#L24.
    * Current dVRK implementation has a hard coded flag to indicate if the tools are 5mm/snake-like.  Can/should we have a generic implementation with another coupling matrix and joint names mapping?
+      * Would it be necessary to distinguish between actuators, PID (control) joints, and kinematics joints?
+      * Would this approach also help with kinematics/visualization of parallelogram structures?
 
 ### Under actuated tools
 How do we handle under actuated tools?  A fair number of dVRK users develop 5 DOF tools and for now trick the system by creating a dummy joint/link so that the IK can find a solution, then drive an actuator that is not connected to anything (using a very small coupling ratio so the actuator barely moves).
