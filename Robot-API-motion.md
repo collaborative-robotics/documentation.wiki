@@ -41,13 +41,16 @@ We identified the following basic types of motions for collaborative robotics:
 
 ## Naming convention
 
+Command names are based on the space, type and control level.   The prefix identifies the control mode, it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
+ 
 ### Query commands
 
  * Space: `j` (joint), `c` (cartesian)
  * Type:
    * Joint: `s` (state: position, velocity **and** effort)
    * Cartesian: `p` (pose), `v` (twist), `i` (incremental pose), `f` (wrench)
- * Control level: `servoed` (low level), `commanded` (basic interpolation or full trajectory planning, last `interp` or `move` goal)
+ * Measured: `measured` (physical measure from sensors)
+ * Control level: `servoed` (last `servo` received), `commanded` (last `interp` or `move` received)
 
 ### Motion commands
 
@@ -69,6 +72,8 @@ We identified the following basic types of motions for collaborative robotics:
    * `float64 effort[]`: array of measured joint efforts [_optional_]
  * **Notes:**
    * The low level controller can set all vectors sizes to zero to indicate an invalid joint state (e.g. robot not yet calibrated or powered).
+   * `velocity` should be provided if the low-level controller has the ability to perform velocity estimation.
+   * `effort` should be provided if the low-level controller has torque sensors or current feedback per joints.
 
 ### `measured_cp`, measured cartesian position
  * **Payload:** [geometry_msgs/TransformStamped(http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
