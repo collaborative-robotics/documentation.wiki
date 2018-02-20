@@ -52,10 +52,6 @@ Move with trajectory generation:
 
 Command names are based on the space, type and control level.   The prefix identifies the control mode, it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
 
-## Overview
-
-![Common API overview](/collaborative-robotics/documentation/wiki/images/CommonAPI.png)
-
 ### Query commands
 
  * Space: `j` (joint), `c` (cartesian)
@@ -70,6 +66,12 @@ Command names are based on the space, type and control level.   The prefix ident
  * Space: `j` (joint), `c` (cartesian)
  * Type: `p` (position or pose), `v` (velocity or twist), `i` (incremental position or pose), `f` (force, wrench or effort)
  * Control level: `servo` (low-level), `interp` (basic interpolation), `move` (full trajectory planning)
+
+## Overview
+
+![Common API overview](/collaborative-robotics/documentation/wiki/images/CommonAPI.png)
+
+***
 
 # Detailed API
 
