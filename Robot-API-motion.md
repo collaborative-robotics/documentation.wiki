@@ -32,10 +32,8 @@
 
 ## Motions
 
-We identified the following basic types of motions for collaborative robotics:
-
-  * **Space:** These commands can be defined either in the cartesian or joint space.
-
+We identified the following basic types of motions for collaborative robotics.
+All these commands can be defined either in the cartesian or joint space.
 
 ### `servo`
 Direct access to the low-level controller:
@@ -49,7 +47,7 @@ Simple interpolation:
   * **Use case:** User has a smooth trajectory coming from a master arm, recorded trajectory and but **can't** send commands at a high rate (e.g. 50Hz visual tracking, remote tele-operation).
   * **Type:** These commands are position based, either absolute or incremental.
   * **Continuity:** Users must send continuous commands.  The low-level controller will compute intermediary positions to smooth the motion.
-  * **Time:** Users are expected to send commands periodically at a rate lower than the low-level controller.  The velocity of the motion is defined by the user commands.  These commands commands are preemptive.
+  * **Time:** Users are expected to send commands periodically at a rate lower than the low-level controller.  The velocity of the motion is defined by the user commands.  These commands are preemptive.
 
 ### `move`
 Move with trajectory generation:
@@ -60,7 +58,7 @@ Move with trajectory generation:
 
 ## Naming convention
 
-Command names are based on the space, type and control level.   The prefix identifies the control level, it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
+Command names are based on the space, type and control level.   The prefix identifies the control level (`servo`, `interp` or `move`), it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
 
 ### Query commands
 
@@ -81,7 +79,10 @@ Command names are based on the space, type and control level.   The prefix ident
 
 ### Data validity
 
-For joints, vectors of size 0, for transforms, quat = 0.   When data not valid, publish once and assume publisher is latched.
+The following convention is used to mark some data as invalid or unavailable:
+ * For a joint values, the size of the array is set to zero
+ * For a cartesian pose, all the orientation quaternion is set to zero
+ * ?? and what should we do for other??   Maybe use frame-id ("invalid") or time stamp (0)   
 
 ## Overview
 
