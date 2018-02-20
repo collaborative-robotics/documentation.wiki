@@ -125,7 +125,7 @@ Command names are based on the space, type and control level.   The prefix ident
    * `float64 velocity[]`: array of goal joint velocities [_required iff the last command was velocity based_]
    * `float64 effort[]`: array of goal joint efforts [_required iff the last command was effort based_]
  * **Notes:**
-   * All vectors `position`, `velocity` and `effort` must be empty except the one corresponding to the last `servo` command.
+   * All vectors `position`, `velocity` and `effort` must be empty except the one corresponding to the last `servo` command.   **Alternative: should all the fields be set but some are same as measured?    I.e. if no servo, servoed is set to measured - this is how the dVRK works for positions ** 
    * Size of all non-empty vectors must match.
 
 ### `servoed_cp`, cartesian position goal (low-level controller)
