@@ -1,3 +1,20 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [General concepts](#general-concepts)
+  - [Types of motion](#types-of-motion)
+  - [Naming convention](#naming-convention)
+    - [Query commands](#query-commands)
+    - [Motion commands](#motion-commands)
+- [Detailed API](#detailed-api)
+  - [Query commands](#query-commands-1)
+    - [`measured_js`, measured joint state](#measured_js-measured-joint-state)
+    - [`measured_cp`, measured cartesian position](#measured_cp-measured-cartesian-position)
+    - [`servoed_js`](#servoed_js)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # General concepts
 
 ## Types of motion
