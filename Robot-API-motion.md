@@ -89,6 +89,7 @@ Command names are based on the space, type and control level.   The prefix ident
    * The low-level controller can set all vectors sizes to zero to indicate an invalid joint state (e.g. robot not yet calibrated or powered).
    * `velocity` should be provided if the low-level controller has the ability to perform velocity estimation.
    * `effort` should be provided if the low-level controller has torque sensors or current feedback per joints.
+   * Size of all non-empty vectors must match.
 
 ### `measured_cp`, measured cartesian position
  * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
@@ -100,12 +101,36 @@ Command names are based on the space, type and control level.   The prefix ident
  * **Notes:**
    * The low-level controller can set the `transform.rotation` quaternion to zero to indicate an invalid cartesian position.
 
-### `servoed_js`, current joint goal for low-level controller 
+### `measured_cv`, measured cartesian velocity (twist)
+
+### `measured_cf`, measured cartesian force (wrench)
+
+### `servoed_js`, joint goal (low-level controller) 
 
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interp` or `move`.
    * `string name[]`: array of joint names [_required_]
-   * `float64 position[]`: array of servoed joint positions [_required iff the last command was position based_]
-   * `float64 velocity[]`: array of measured joint velocities [_required iff the last command was velocity based_]
-   * `float64 effort[]`: array of measured joint efforts [_required iff the last command was effort based_]
+   * `float64 position[]`: array of goal joint positions [_required iff the last command was position based_]
+   * `float64 velocity[]`: array of goal joint velocities [_required iff the last command was velocity based_]
+   * `float64 effort[]`: array of goal joint efforts [_required iff the last command was effort based_]
+ * **Notes:**
+   * All vectors `position`, `velocity` and `effort` must be empty except the one corresponding to the last `servo` command.
+   * Size of all non-empty vectors must match.
+
+### `servoed_cp`, cartesian position goal (low-level controller)
+
+### `servoed_cv`, cartesian velocity goal (low-level controller)
+
+### `servoed_cf`, cartesian force goal (low-level controller)
+
+### `commanded_js`, joint goal (mid-level controller) 
+
+? should we provide velocity and/or acceleration used for interpolation or trajectory generation ?
+
+### `commanded_cp`, cartesian position goal (mid-level controller)
+
+### `commanded_cv`, cartesian position goal (mid-level controller)
+
+? velocity based on interp and/or trajectory generator ?
+## Motion commands
