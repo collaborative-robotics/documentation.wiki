@@ -36,7 +36,7 @@ We identified the following basic types of motions for collaborative robotics:
 
 ### `servo`
 Direct access to the low-level controller:
-  * **Use case:** User has a smooth trajectory coming from a master arm, recorded trajectory and can send commands at a high rate. 
+  * **Use case:** User has a smooth and continuous trajectory coming from a master arm or recorded trajectory and can send commands at a high rate. 
   * **Space:** These commands can be defined either in the cartesian or joint space.
   * **Type:** These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest commanded position.
   * **Continuity:** Users must send continuous commands.  The low-level controller is not required to generate intermediate goals to ensure that the command is feasible (i.e. goal must be closed to current state).
