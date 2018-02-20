@@ -51,7 +51,11 @@ Move with trajectory generation:
 ## Naming convention
 
 Command names are based on the space, type and control level.   The prefix identifies the control mode, it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
- 
+
+## Overview
+
+![Common API overview](/collaborative-robotics/wiki/images/CommonAPI.png)
+
 ### Query commands
 
  * Space: `j` (joint), `c` (cartesian)
