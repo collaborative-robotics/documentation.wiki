@@ -2,21 +2,41 @@
 
 ## Types of motion
 
-We identified 3 basic types of motions for collaborative robotics:
- 1. Direct access to the low level controller, i.e. `servo`.   These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest commanded position.  The low level controller doesn't perform any specific interpolation nor trajectory generation to make sure the motion is feasible.
- 1. Basic interpolation for positions, incremental or absolute.  The low level controller will perform a basic interpolation between the commanded positions to make sure the motion is feasible.
- 1.  Move with trajectory generation, the goal position can be incremental or absolute.  The low level controller will compute a proper trajectory to reach the user provided goal.
+We identified the following basic types of motions for collaborative robotics:
+ 1. Direct access to the low level controller, `servo`.
+   * **Use case** User has a smooth trajectory coming from a master arm, recorded trajectory and can send commands at a high rate. 
+   * **Space** These commands can be defined either in the cartesian or joint space.
+   * **Type** These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest commanded position.
+   * **Continuity** Users must send continuous commands.  The low level controller is not required to generate intermediate goals to ensure that the command is feasible (i.e. goal must be closed to current state).
+   * **Time** Users are expected to send commands periodically at a rate close to the low level rate.  These commands commands are preemptive.
+ 1. Basic interpolation, `interp`
+   * **Use case** User has a smooth trajectory coming from a master arm, recorded trajectory and but **can't** send commands at a high rate (e.g. 50Hz visual tracking, remote tele-operation).
+   * **Space** These commands can be defined either in the cartesian or joint space.
+   * **Type** These commands are position based, either absolute or incremental.
+   * **Continuity** Users must send continuous commands.  The low level controller will compute intermediary positions to smooth the motion.
+   * **Time** Users are expected to send commands periodically at a rate lower than the low level controller.  The velocity of the motion is defined by the user commands.  These commands commands are preemptive.
+ 1.  Move with trajectory generation, `move`
+   * **Use case** User wants to move to a given position and stop there (e.g. home position, pick and place)
+   * **Space** These commands can be defined either in the cartesian or joint space.
+   * **Type** These commands are position based, either absolute or incremental.
+   * **Continuity** Users must send feasible commands.  The low level controller will compute a complete trajectory to move from the current state (position and velocity) to the desired goal.
+   * **Time** Users are expected to send a single command and wait for completion before sending a new one.  Time of execution is defined by the trajectory generation parameters (acceleration and velocity).
 
 ## Naming convention
 
-
-
 ### Query commands
- * 
+
+ * Space: `j` (joint), `c` (cartesian)
+ * Type:
+   * Joint: `s` (state: position, velocity **and** effort)
+   * Cartesian: `p` (pose), `v` (twist), `i` (incremental pose), `f` (wrench)
+ * Control level: `servoed` (low level), `commanded` (basic interpolation or full trajectory planning, last `interp` or `move` goal)
+
 ### Motion commands
- * Motion space:  'j' (joint), 'c' (Cartesian)
- * Motion type: 'p' (position, pose), 'v' (velocity, twist), 'i' (incremental position), 'f' (force, wrench, effort)
- * Control level: "servo" (low level), "interp" (basic interpolation), "move" (full trajectory planning)
+
+ * Space: `j` (joint), `c` (cartesian)
+ * Type: `p` (position or pose), `v` (velocity or twist), `i` (incremental position or pose), `f` (force, wrench or effort)
+ * Control level: `servo` (low level), `interp` (basic interpolation), `move` (full trajectory planning)
 
 
 
@@ -27,4 +47,3 @@ We identified 3 basic types of motions for collaborative robotics:
 ## Query commands
 
 ### `servoed_jp`
-
