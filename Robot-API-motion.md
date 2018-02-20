@@ -73,7 +73,7 @@ Command names are based on the space, type and control level.   The prefix ident
 
 ### `measured_js`, measured joint state
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
- * **Fields used:**
+ * **Specification:**
    * `time Header.stamp`: time of measurement [_required_]
    * `string name[]`: array of joint names [_required_]
    * `float64 position[]`: array of measured joint positions [_required_]
@@ -85,8 +85,8 @@ Command names are based on the space, type and control level.   The prefix ident
    * `effort` should be provided if the low-level controller has torque sensors or current feedback per joints.
 
 ### `measured_cp`, measured cartesian position
- * **Payload:** [geometry_msgs/TransformStamped(http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
- * **Fields used:**
+ * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
+ * **Specification:**
    * `time Header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [_required_]
    * `string Header.frame_id`: reference frame [_required_]
    * `string frame_id`: moving frame [_required_]
@@ -97,5 +97,9 @@ Command names are based on the space, type and control level.   The prefix ident
 ### `servoed_js`, current joint goal for low-level controller 
 
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
- * **Fields used:**
-   * `time Header.stamp`: time associated of last `servo` command
+ * **Specification:**
+   * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interp` or `move`.
+   * `string name[]`: array of joint names [_required_]
+   * `float64 position[]`: array of servoed joint positions [_required iff the last command was position based_]
+   * `float64 velocity[]`: array of measured joint velocities [_required iff the last command was velocity based_]
+   * `float64 effort[]`: array of measured joint efforts [_required iff the last command was effort based_]
