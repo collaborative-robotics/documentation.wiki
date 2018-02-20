@@ -10,11 +10,21 @@
   - [Naming convention](#naming-convention)
     - [Query commands](#query-commands)
     - [Motion commands](#motion-commands)
+  - [Overview](#overview)
 - [Detailed API](#detailed-api)
   - [Query commands](#query-commands-1)
     - [`measured_js`, measured joint state](#measured_js-measured-joint-state)
     - [`measured_cp`, measured cartesian position](#measured_cp-measured-cartesian-position)
-    - [`servoed_js`, current joint goal for low-level controller](#servoed_js-current-joint-goal-for-low-level-controller)
+    - [`measured_cv`, measured cartesian velocity (twist)](#measured_cv-measured-cartesian-velocity-twist)
+    - [`measured_cf`, measured cartesian force (wrench)](#measured_cf-measured-cartesian-force-wrench)
+    - [`servoed_js`, joint goal (low-level controller)](#servoed_js-joint-goal-low-level-controller)
+    - [`servoed_cp`, cartesian position goal (low-level controller)](#servoed_cp-cartesian-position-goal-low-level-controller)
+    - [`servoed_cv`, cartesian velocity goal (low-level controller)](#servoed_cv-cartesian-velocity-goal-low-level-controller)
+    - [`servoed_cf`, cartesian force goal (low-level controller)](#servoed_cf-cartesian-force-goal-low-level-controller)
+    - [`commanded_js`, joint goal (mid-level controller)](#commanded_js-joint-goal-mid-level-controller)
+    - [`commanded_cp`, cartesian position goal (mid-level controller)](#commanded_cp-cartesian-position-goal-mid-level-controller)
+    - [`commanded_cv`, cartesian position goal (mid-level controller)](#commanded_cv-cartesian-position-goal-mid-level-controller)
+  - [Motion commands](#motion-commands-1)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
