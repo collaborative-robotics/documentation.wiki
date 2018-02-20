@@ -79,6 +79,10 @@ Command names are based on the space, type and control level.   The prefix ident
  * Type: `p` (position or pose), `v` (velocity or twist), `i` (incremental position or pose), `f` (force, wrench or effort)
  * Control level: `servo` (low-level), `interp` (basic interpolation), `move` (full trajectory planning)
 
+### Data validity
+
+For joints, vectors of size 0, for transforms, quat = 0.   When data not valid, publish once and assume publisher is latched.
+
 ## Overview
 
 ![Common API overview](/collaborative-robotics/documentation/wiki/images/CommonAPI.png)
