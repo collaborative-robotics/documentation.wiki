@@ -4,6 +4,9 @@
 
 - [General concepts](#general-concepts)
   - [Types of motion](#types-of-motion)
+    - [`servo`](#servo)
+    - [`interp`](#interp)
+    - [`move`](#move)
   - [Naming convention](#naming-convention)
     - [Query commands](#query-commands)
     - [Motion commands](#motion-commands)
@@ -11,7 +14,7 @@
   - [Query commands](#query-commands-1)
     - [`measured_js`, measured joint state](#measured_js-measured-joint-state)
     - [`measured_cp`, measured cartesian position](#measured_cp-measured-cartesian-position)
-    - [`servoed_js`](#servoed_js)
+    - [`servoed_js`, current joint goal for low-level controller](#servoed_js-current-joint-goal-for-low-level-controller)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
