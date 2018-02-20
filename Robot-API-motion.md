@@ -54,7 +54,7 @@ Command names are based on the space, type and control level.   The prefix ident
 
 ## Overview
 
-![Common API overview](/collaborative-robotics/wiki/images/CommonAPI.png)
+![Common API overview](/collaborative-robotics/documentation/wiki/images/CommonAPI.png)
 
 ### Query commands
 
