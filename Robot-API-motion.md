@@ -45,23 +45,23 @@ We identified the following basic types of motions for collaborative robotics:
 ### `measured_js`, measured joint state
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Fields used:**
-   * `time Header.stamp`: time of measurement [required]
-   * `string name[]`: array of joint names [required]
-   * `float64 position[]`: array of measured joint positions [required]
-   * `float64 velocity[]`: array of measured joint velocities [optional]
-   * `float64 effort[]`: array of measured joint efforts [optional]
+   * `time Header.stamp`: time of measurement [_required_]
+   * `string name[]`: array of joint names [_required_]
+   * `float64 position[]`: array of measured joint positions [_required_]
+   * `float64 velocity[]`: array of measured joint velocities [_optional_]
+   * `float64 effort[]`: array of measured joint efforts [_optional_]
  * **Notes:**
-   * The low level controller can set all vectors sizes to zero to indicate an invalid joint state (e.g. robot not yet calibrated or powered)
+   * The low level controller can set all vectors sizes to zero to indicate an invalid joint state (e.g. robot not yet calibrated or powered).
 
 ### `measured_cp`, measured cartesian position
  * **Payload:** [geometry_msgs/TransformStamped(http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
  * **Fields used:**
-   * `time Header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [required]
-   * `string Header.frame_id`: reference frame [required]
-   * `string frame_id`: moving frame [required]
-   * `Transform transform`: `translation` and `rotation` for the measured cartesian position (e.g. forward kinematics based on measured joint position)[required]
+   * `time Header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [_required_]
+   * `string Header.frame_id`: reference frame [_required_]
+   * `string frame_id`: moving frame [_required_]
+   * `Transform transform`: `translation` and `rotation` for the measured cartesian position (e.g. forward kinematics based on measured joint position) [_required_]
  * **Notes:**
-   * The low level can set the `transform.rotation` quaternion to zero to indicate an invalid cartesian position
+   * The low level can set the `transform.rotation` quaternion to zero to indicate an invalid cartesian position.
 
 ### `servoed_js`
 
