@@ -123,14 +123,22 @@ For all query commands, it might be necessary to indicate that the data is not v
 ### `measured_cv`, measured cartesian velocity (twist)
  * **Payload:** [geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)
  * **Specification:**
-   * `time header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint velocity, the time stamp should be the same as `measured_js` [_required_]
+   * `time header.stamp`: time of measurement, if the measured twist is based on a measured joint velocity, the time stamp should be the same as `measured_js` [_required_]
    * `string header.frame_id`: reference frame, see `measured_cp` [_required_]
    * `string frame_id`: moving frame, see `measured_cp` [_required_]
-   * `Twist twist`: `linear` and `angular` components for the measured cartesian velocities (e.g. Jacobian applied to measured joint velocities) [_required_]
+   * `Twist twist`: `linear` and `angular` components for the measured cartesian velocity (e.g. Jacobian applied to measured joint velocities) [_required_]
  * **Notes:**
    * This command will not be available if the low-level controller doesn't have a way to estimate joint velocity.
 
 ### `measured_cf`, measured cartesian force (wrench)
+* **Payload:** [geometry_msgs/WrenchStamped](http://docs.ros.org/api/geometry_msgs/html/msg/WrenchStamped.html)
+ * **Specification:**
+   * `time header.stamp`: time of measurement, if the measured wrench is based on a measured joint efforts, the time stamp should be the same as `measured_js` [_required_]
+   * `string header.frame_id`: reference frame, see `measured_cp` [_required_]
+   * `string frame_id`: moving frame, see `measured_cp` [_required_]
+   * `Wrench wrench`: `force` and `torque` components for the measured cartesian wrench (e.g. Jacobian applied to measured joint efforts) [_required_]
+ * **Notes:**
+   * This command will not be available if the low-level controller doesn't have a way to estimate joint efforts.
 
 ### `servoed_js`, joint goal (low-level controller) 
 
