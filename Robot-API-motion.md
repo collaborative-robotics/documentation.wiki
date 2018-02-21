@@ -3,15 +3,17 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [General concepts](#general-concepts)
-  - [Types of motion](#types-of-motion)
+  - [Motions](#motions)
     - [`servo`](#servo)
     - [`interp`](#interp)
     - [`move`](#move)
   - [Naming convention](#naming-convention)
     - [Query commands](#query-commands)
     - [Motion commands](#motion-commands)
+    - [Data validity](#data-validity)
   - [Overview](#overview)
 - [Detailed API](#detailed-api)
+  - [General requirements](#general-requirements)
   - [Query commands](#query-commands-1)
     - [`measured_js`, measured joint state](#measured_js-measured-joint-state)
     - [`measured_cp`, measured cartesian position](#measured_cp-measured-cartesian-position)
