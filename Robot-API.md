@@ -3,10 +3,7 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Use Cases](#use-cases)
-- [Robot Status Queries](#robot-status-queries)
-- [Robot Status Commands](#robot-status-commands)
-- [Robot Motion Commands](#robot-motion-commands)
-- [Events](#events)
+- [Robot API](#robot-api-specification)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -20,20 +17,10 @@ The initial use cases were motivated by the Raven II and da Vinci Research Kit (
 * Autonomous (CNC-style) motion on the slave robot
 * Virtual fixtures on the master robot
 
-## Robot Status Queries
+## Robot API Specification
 
-General concepts:
-* Support querying a measured value or a commanded (desired) value, where appropriate
-* Each status can be encoded as a byte with 3 defined values: '0' (false, off), '1' (true, on), or '?' (unknown, unsupported)
+### [Robot Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
 
-## Robot Status Commands
+### [Robot Operating State]((/collaborative-robotics/documentation/wiki/Robot-API-status)
 
-General concepts:
-
-## Robot Motion Commands
-
-See [Robot API Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
-
-## Events
-
-Status, warning, error messages
+### Status, warning, error messages
