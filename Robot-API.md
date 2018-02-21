@@ -32,11 +32,7 @@ General concepts:
 
 ## Robot Motion Commands
 
-General concepts:
-* Naming convention:
- * Motion space:  'j' (joint), 'c' (Cartesian)
- * Motion type: 'p' (position, pose), 'v' (velocity, twist), 'i' (incremental position), 'f' (force, wrench, effort)
- * Control level: "servo" (low level), "interp" (basic interpolation), "move" (full trajectory planning)
+See [Robot API Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
 
 ## Events
 
