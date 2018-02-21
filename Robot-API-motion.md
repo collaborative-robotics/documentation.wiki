@@ -164,14 +164,16 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
    * `float64 effort[]`: array of setpoint joint efforts [_see notes_]
  * **Notes:**
    * At least one of the 3 vectors (`position`, `velocity` and `effort`) should be used.
-   * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_llc`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_llc`).
-   * When using the commands `interpolate` or `move` with a current based controller, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
+   * Generally, this message should return _at least_ the setpoint corresponding to the last motion command (for example, a `position` setpoint if the last motion specified a position). Depending on the type of low-level controller, other quantities could be included, as in the following examples:
+      * If the controller hardware implements motor current (torque or effort) control, the low-level controller will convert a specified `position` or `velocity` setpoint to an `effort` setpoint, `F_llc`. In this case, the `effort` setpoint can also be included.
+      * If the controller hardware implements position control, the low-level controller will integrate a `velocity` setpoint to become a `position` setpoint. In this case, both the `position` and `velocity` setpoint could be included.
+   * When using the commands `interpolate` or `move`, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
    * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian for `velocity` and `effort`). 
    * Summary:
 
      | command level  | `position` | `velocity`       | `effort`       |
      |----------------|------------|------------------|----------------|
-     | `servo_{j,c}p` | setpoint       | `V_llc` or n/a   | `F_llc` or n/a |
+     | `servo_{j,c}p` | setpoint       | n/a   | `F_llc` or n/a |
      | `servo_{j,c}v` | n/a        | setpoint             | `F_llc` or n/a |
      | `servo_{j,c}f` | n/a        | n/a              | setpoint           |
      | `interpolate_{j,c}p`| `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
