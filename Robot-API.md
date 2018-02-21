@@ -19,8 +19,15 @@ The initial use cases were motivated by the Raven II and da Vinci Research Kit (
 
 ## Robot API Specification
 
+* General:
+  * All payloads will have a standard header that includes at least a timestamp. The timestamp is an absolute time, following the Unix convention of time since January 1, 1970.
+ 
 * [Robot Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
+  * Query the measured or desired robot position, velocity, or effort
+  * Move the robot based on a desired position, velocity, or effort
 
 * [Robot Operating State](/collaborative-robotics/documentation/wiki/Robot-API-status)
+  * Query the current state (e.g., is power on, is tool attached)
+  * Initiate a state transition (e.g., enable power, disable power, specify tool)
 
 * Status, warning, error messages
