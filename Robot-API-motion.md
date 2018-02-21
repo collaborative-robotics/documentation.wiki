@@ -5,7 +5,7 @@
 - [General concepts](#general-concepts)
   - [Motions](#motions)
     - [`servo`](#servo)
-    - [`interp`](#interp)
+    - [`interpolate`](#interpolate)
     - [`move`](#move)
   - [Naming convention](#naming-convention)
     - [Query commands](#query-commands)
@@ -19,19 +19,19 @@
     - [`measured_cp`, measured cartesian position](#measured_cp-measured-cartesian-position)
     - [`measured_cv`, measured cartesian velocity (twist)](#measured_cv-measured-cartesian-velocity-twist)
     - [`measured_cf`, measured cartesian force (wrench)](#measured_cf-measured-cartesian-force-wrench)
-    - [`servoed_js`, joint goal (low-level controller)](#servoed_js-joint-goal-low-level-controller)
-    - [`servoed_cp`, cartesian position goal (low-level controller)](#servoed_cp-cartesian-position-goal-low-level-controller)
-    - [`servoed_cv`, cartesian velocity goal (low-level controller)](#servoed_cv-cartesian-velocity-goal-low-level-controller)
-    - [`servoed_cf`, cartesian force goal (low-level controller)](#servoed_cf-cartesian-force-goal-low-level-controller)
-    - [`commanded_js`, joint goal (mid-level controller)](#commanded_js-joint-goal-mid-level-controller)
-    - [`commanded_cp`, cartesian position goal (mid-level controller)](#commanded_cp-cartesian-position-goal-mid-level-controller)
-    - [`commanded_cv`, cartesian position goal (mid-level controller)](#commanded_cv-cartesian-position-goal-mid-level-controller)
+    - [`setpoint_js`, joint setpoint (low-level controller)](#setpoint_js-joint-setpoint-low-level-controller)
+    - [`setpoint_cp`, cartesian position setpoint (low-level controller)](#setpoint_cp-cartesian-position-setpoint-low-level-controller)
+    - [`setpoint_cv`, cartesian velocity setpoint (low-level controller)](#setpoint_cv-cartesian-velocity-setpoint-low-level-controller)
+    - [`setpoint_cf`, cartesian force setpoint (low-level controller)](#setpoint_cf-cartesian-force-setpoint-low-level-controller)
+    - [`goal_js`, joint goal (mid-level controller)](#goal_js-joint-goal-mid-level-controller)
+    - [`goal_cp`, cartesian position goal (mid-level controller)](#goal_cp-cartesian-position-goal-mid-level-controller)
+    - [`goal_cv`, cartesian position goal (mid-level controller)](#goal_cv-cartesian-position-goal-mid-level-controller)
   - [Motion commands](#motion-commands-1)
-    - [`servo_jp`, set position joint goal (low-level)](#servo_jp-set-position-joint-goal-low-level)
-    - [`servo_jv`, set velocity joint goal (low-level)](#servo_jv-set-velocity-joint-goal-low-level)
-    - [`servo_jf`, set effort joint goal (low-level)](#servo_jf-set-effort-joint-goal-low-level)
-    - [`interp_jp`, set position joint goal (with interpolation)](#interp_jp-set-position-joint-goal-with-interpolation)
-    - [`move_jp`, set position joint goal (with trajectory generation)](#move_jp-set-position-joint-goal-with-trajectory-generation)
+    - [`servo_jp`, set position joint setpoint (low-level)](#servo_jp-set-position-joint-setpoint-low-level)
+    - [`servo_jv`, set velocity joint setpoint (low-level)](#servo_jv-set-velocity-joint-setpoint-low-level)
+    - [`servo_jf`, set effort joint setpoint (low-level)](#servo_jf-set-effort-joint-setpoint-low-level)
+    - [`interpolate_jp`, set position joint setpoint (with interpolation)](#interpolate_jp-set-position-joint-setpoint-with-interpolation)
+    - [`move_jp`, set position joint setpoint (with trajectory generation)](#move_jp-set-position-joint-setpoint-with-trajectory-generation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -45,11 +45,11 @@ All these commands can be defined either in the cartesian or joint space.
 ### `servo`
 Direct access to the low-level controller:
   * **Use case:** User has a smooth and continuous trajectory coming from a master arm or recorded trajectory and can send commands at a high rate. 
-  * **Type:** These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest commanded position.
-  * **Continuity:** Users should send continuous commands.  The low-level controller is not required to generate intermediate goals to ensure that the command is feasible (i.e., goal should be close to current state). The low-level controller can enforce limits, e.g., reject a command if the increment from the previous command is greater than a defined threshold.
+  * **Type:** These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest setpoint position.
+  * **Continuity:** Users should send continuous commands.  The low-level controller is not required to generate intermediate setpoints to ensure that the command is feasible (i.e., setpoint should be close to current state). The low-level controller can enforce limits, e.g., reject a command if the increment from the previous command is greater than a defined threshold.
   * **Time:** Users are expected to send commands periodically at a rate close to the low-level rate.  These commands are preemptive.
 
-### `interp`
+### `interpolate`
 Simple interpolation:
   * **Use case:** User has a smooth trajectory coming from a master arm or recorded trajectory, but **cannot** send commands at a high rate (e.g., 50Hz visual tracking, remote tele-operation).
   * **Type:** These commands are position based, either absolute or incremental.
@@ -65,7 +65,7 @@ Move with trajectory generation:
 
 ## Naming convention
 
-Command names are based on the space, type and control level.   The prefix identifies the control level (`servo`, `interp` or `move`), it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) goal.
+Command names are based on the space, type and control level.   The prefix identifies the control level (`servo`, `interpolate` or `move`), it is followed by an underscore (`_`) and two letters identifying the space and type.  For example, `servo_cp` is a "servo" command with a cartesian (`c`) position (`p`) setpoint.
 
 ### Query commands
 
@@ -75,14 +75,14 @@ Command names are based on the space, type and control level.   The prefix ident
    * Cartesian: `p` (pose), `v` (twist), `i` (incremental pose), `f` (wrench)
  * Level:
    * Measured: `measured` (physical measure from sensors)
-   * Low-level: `servoed` (current `servo` goal)
-   * Mid-level: `commanded` (current `interp` or `move` goal)
+   * Low-level: `setpoint` (current `servo` setpoint)
+   * Mid-level: `goal` (current `interpolate` or `move` goal)
 
 ### Motion commands
 
  * Space: `j` (joint), `c` (cartesian)
  * Type: `p` (position or pose), `v` (velocity or twist), `i` (incremental position or pose), `f` (force, wrench or effort)
- * Control level: `servo` (low-level), `interp` (basic interpolation), `move` (full trajectory planning)
+ * Control level: `servo` (low-level), `interpolate` (basic interpolation), `move` (full trajectory planning)
 
 ### Data validity
 
@@ -148,99 +148,99 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
  * **Notes:**
    * This command will not be available if the low-level controller doesn't have a way to estimate joint efforts.
 
-### `servoed_js`, joint goal (low-level controller)
+### `setpoint_js`, joint setpoint (low-level controller)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
-   * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interp` or `move`.
+   * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interpolate` or `move`.
    * `string header.frame_id`: reference frame, see `measured_js` [_required_]
    * `string name[]`: array of joint names [_required_]
-   * `float64 position[]`: array of goal joint positions [_see notes_]
-   * `float64 velocity[]`: array of goal joint velocities [_see notes_]
-   * `float64 effort[]`: array of goal joint efforts [_see notes_]
+   * `float64 position[]`: array of setpoint joint positions [_see notes_]
+   * `float64 velocity[]`: array of setpoint joint velocities [_see notes_]
+   * `float64 effort[]`: array of setpoint joint efforts [_see notes_]
  * **Notes:**
    * At least one of the 3 vectors (`position`, `velocity` and `effort`) should be used.
    * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_llc`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_llc`).
-   * When using the commands `interp` or `move` with a current based controller, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
+   * When using the commands `interpolate` or `move` with a current based controller, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
    * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian for `velocity` and `effort`). 
    * Summary:
 
      | command level  | `position` | `velocity`       | `effort`       |
      |----------------|------------|------------------|----------------|
-     | `servo_{j,c}p` | goal       | `V_llc` or n/a   | `F_llc` or n/a |
-     | `servo_{j,c}v` | n/a        | goal             | `F_llc` or n/a |
-     | `servo_{j,c}f` | n/a        | n/a              | goal           |
-     | `interp_{j,c}p`| `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
-     | `interp_{j,c}v`| n/a        | `V_llc` or `v(t)`| `F_llc` or n/a |
-     | `interp_{j,c}f`| n/a        | n/a              | `f(t)`         |
+     | `servo_{j,c}p` | setpoint       | `V_llc` or n/a   | `F_llc` or n/a |
+     | `servo_{j,c}v` | n/a        | setpoint             | `F_llc` or n/a |
+     | `servo_{j,c}f` | n/a        | n/a              | setpoint           |
+     | `interpolate_{j,c}p`| `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
+     | `interpolate_{j,c}v`| n/a        | `V_llc` or `v(t)`| `F_llc` or n/a |
+     | `interpolate_{j,c}f`| n/a        | n/a              | `f(t)`         |
      | `move_{j,c}p`  | `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
 
 
-### `servoed_cp`, cartesian position goal (low-level controller)
+### `setpoint_cp`, cartesian position setpoint (low-level controller)
  * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html)
  * **Specification:**
-   * `time header.stamp`: see `servoed_js` [_required_]
+   * `time header.stamp`: see `setpoint_js` [_required_]
    * `string header.frame_id`: reference frame [_required_]
    * `string frame_id`: moving frame [_required_]
-   * `Transform transform`: `translation` and `rotation` for the commanded cartesian position (e.g. forward kinematics based on joint positions from `servoed_js`) [_required_]
+   * `Transform transform`: `translation` and `rotation` for the commanded cartesian position (e.g. forward kinematics based on joint positions from `setpoint_js`) [_required_]
  * **Notes:**
-   * This query is valid only if the `position` field in `servoed_js` is valid, i.e. when the motion commands are position based, i.e. `{servo,interp,move}_{j,c}p`.  For all other motion commands, the data should be marked as invalid by zeroing the `time header.stamp`.  
+   * This query is valid only if the `position` field in `setpoint_js` is valid, i.e. when the motion commands are position based, i.e. `{servo,interpolate,move}_{j,c}p`.  For all other motion commands, the data should be marked as invalid by zeroing the `time header.stamp`.  
 
-### `servoed_cv`, cartesian velocity goal (low-level controller)
+### `setpoint_cv`, cartesian velocity setpoint (low-level controller)
 
-TODO, similar notes to `servoed_cp`
+TODO, similar notes to `setpoint_cp`
 
-### `servoed_cf`, cartesian force goal (low-level controller)
+### `setpoint_cf`, cartesian force setpoint (low-level controller)
 
-TODO, similar notes to `servoed_cp`
+TODO, similar notes to `setpoint_cp`
 
-### `commanded_js`, joint goal (mid-level controller) 
+### `goal_js`, joint goal (mid-level controller) 
 
-TODO, should just report the end goal of `{interp,move}_{c,j}{p,v,f}`
+TODO, should just report the end goal of `{interpolate,move}_{c,j}{p,v,f}`
  
-### `commanded_cp`, cartesian position goal (mid-level controller)
+### `goal_cp`, cartesian position goal (mid-level controller)
 
-TODO, should just report the goal in `{interp,move}_{j,c}p`
+TODO, should just report the goal in `{interpolate,move}_{j,c}p`
 
-### `commanded_cv`, cartesian position goal (mid-level controller)
+### `goal_cv`, cartesian position goal (mid-level controller)
 
-TODO, should just report the goal in `interp_{j,c}v`
+TODO, should just report the goal in `interpolate_{j,c}v`
 
 ## Motion commands
 
-### `servo_jp`, set position joint goal (low-level)
+### `servo_jp`, set position joint setpoint (low-level)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
    * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
    * `string name[]`: array of joint names [_not used but recommended_]
-   * `float64 position[]`: array of goal joint positions [_required_]
-   * `float64 velocity[]`: array of goal joint velocities [_not used_]
-   * `float64 effort[]`: array of goal joint efforts [_not used_]
+   * `float64 position[]`: array of setpoint joint positions [_required_]
+   * `float64 velocity[]`: [_not used_]
+   * `float64 effort[]`: [_not used_]
  * **Notes:**
-   * These commands are pre-emptive, the latest command received will set the position goal used by the low-level controller. 
+   * These commands are pre-emptive, the latest command received will set the position setpoint used by the low-level controller. 
    * `stamp`, `frame_id` and `name` are not used by the command so they could be left empty.  It is nevertheless recommended to use them for data collection or further validation. 
 
-### `servo_jv`, set velocity joint goal (low-level)
+### `servo_jv`, set velocity joint setpoint (low-level)
 
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
    * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
    * `string name[]`: array of joint names [_not used but recommended_]
-   * `float64 position[]`: array of goal joint positions [_not used_]
-   * `float64 velocity[]`: array of goal joint velocities [_required_]
-   * `float64 effort[]`: array of goal joint efforts [_not used_]
+   * `float64 position[]`: [_not used_]
+   * `float64 velocity[]`: array of setpoint joint velocities [_required_]
+   * `float64 effort[]`: [_not used_]
 
-### `servo_jf`, set effort joint goal (low-level)
+### `servo_jf`, set effort joint setpoint (low-level)
 
-### `interp_jp`, set position joint goal (with interpolation)
+### `interpolate_jp`, set position joint setpoint (with interpolation)
 
-### `move_jp`, set position joint goal (with trajectory generation)
+### `move_jp`, set position joint setpoint (with trajectory generation)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
    * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
    * `string name[]`: array of joint names [_not used but recommended_]
    * `float64 position[]`: array of goal joint positions [_required_]
-   * `float64 velocity[]`: array of goal joint velocities [_not used_]
-   * `float64 effort[]`: array of goal joint efforts [_not used_]
+   * `float64 velocity[]`: [_not used_]
+   * `float64 effort[]`: [_not used_]
