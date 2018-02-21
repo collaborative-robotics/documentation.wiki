@@ -146,12 +146,26 @@ For all query commands, it might be necessary to indicate that the data is not v
  * **Specification:**
    * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interp` or `move`.
    * `string name[]`: array of joint names [_required_]
-   * `float64 position[]`: array of goal joint positions [_required iff the last command was position based_]
-   * `float64 velocity[]`: array of goal joint velocities [_required iff the last command was velocity based_]
-   * `float64 effort[]`: array of goal joint efforts [_required iff the last command was effort based_]
+   * `float64 position[]`: array of goal joint positions [_see notes_]
+   * `float64 velocity[]`: array of goal joint velocities [_see notes_]
+   * `float64 effort[]`: array of goal joint efforts [_see notes]
  * **Notes:**
-   * All vectors `position`, `velocity` and `effort` must be empty except the one corresponding to the last `servo` command.   **Alternative: should all the fields be set but some are same as measured?    I.e. if no servo, servoed is set to measured - this is how the dVRK works for positions ** 
-   * Size of all non-empty vectors must match.
+   * At least one of the 3 vectors (`position`, `velocity` and `effort`) should be used.
+   * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_pid`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_pid`).
+   * When using the commands `interp` or `move` with a current based controller, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
+   * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian got `velocity` and `effort`). 
+   * Summary:
+
+     | command level  | `position` | `velocity`       | `effort`       |
+     |----------------|------------|------------------|----------------|
+     | `servo_{j,c}p` | goal       | `V_pid` or n\a   | `F_pid` or n/a |
+     | `servo_{j,c}v` | n/a        | goal             | `F_pid` or n/a |
+     | `servo_{j,c}f` | n/a        | n/a              | goal           |
+     | `interp_{j,c}p`| `p(t)`     | `V_pid` or `v(t)`| `F_pid` or n/a |
+     | `interp_{j,c}v`| n/a        | `V_pid` or `v(t)`| `F_pid` or n/a |
+     | `interp_{j,c}f`| n/a        | n/a              | `f(t)`         |
+     | `move_{j,c}f`  | `p(t)`     | `V_pid` or v(t)` | `F_pid` or n/a |
+
 
 ### `servoed_cp`, cartesian position goal (low-level controller)
 
