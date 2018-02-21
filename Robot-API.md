@@ -19,8 +19,8 @@ The initial use cases were motivated by the Raven II and da Vinci Research Kit (
 
 ## Robot API Specification
 
-### [Robot Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
+* [Robot Motion](/collaborative-robotics/documentation/wiki/Robot-API-motion)
 
-### [Robot Operating State]((/collaborative-robotics/documentation/wiki/Robot-API-status)
+* [Robot Operating State](/collaborative-robotics/documentation/wiki/Robot-API-status)
 
-### Status, warning, error messages
+* Status, warning, error messages
