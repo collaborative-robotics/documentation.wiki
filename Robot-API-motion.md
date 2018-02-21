@@ -27,6 +27,11 @@
     - [`commanded_cp`, cartesian position goal (mid-level controller)](#commanded_cp-cartesian-position-goal-mid-level-controller)
     - [`commanded_cv`, cartesian position goal (mid-level controller)](#commanded_cv-cartesian-position-goal-mid-level-controller)
   - [Motion commands](#motion-commands-1)
+    - [`servo_jp`, set position joint goal (low-level)](#servo_jp-set-position-joint-goal-low-level)
+    - [`servo_jv`, set velocity joint goal (low-level)](#servo_jv-set-velocity-joint-goal-low-level)
+    - [`servo_jf`, set effort joint goal (low-level)](#servo_jf-set-effort-joint-goal-low-level)
+    - [`interp_jp`, set position joint goal (with interpolation)](#interp_jp-set-position-joint-goal-with-interpolation)
+    - [`move_jp`, set position joint goal (with trajectory generation)](#move_jp-set-position-joint-goal-with-trajectory-generation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
