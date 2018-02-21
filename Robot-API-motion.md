@@ -148,31 +148,31 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
  * **Notes:**
    * This command will not be available if the low-level controller doesn't have a way to estimate joint efforts.
 
-### `servoed_js`, joint goal (low-level controller) 
-
+### `servoed_js`, joint goal (low-level controller)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to last `servo` command.  This can be defined by a direct `servo` command or an intermediary set point calculated by `interp` or `move`.
+   * `string header.frame_id`: reference frame, see `measured_js` [_required_]
    * `string name[]`: array of joint names [_required_]
    * `float64 position[]`: array of goal joint positions [_see notes_]
    * `float64 velocity[]`: array of goal joint velocities [_see notes_]
    * `float64 effort[]`: array of goal joint efforts [_see notes_]
  * **Notes:**
    * At least one of the 3 vectors (`position`, `velocity` and `effort`) should be used.
-   * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_pid`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_pid`).
+   * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_llc`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_llc`).
    * When using the commands `interp` or `move` with a current based controller, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
-   * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian got `velocity` and `effort`). 
+   * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian for `velocity` and `effort`). 
    * Summary:
 
      | command level  | `position` | `velocity`       | `effort`       |
      |----------------|------------|------------------|----------------|
-     | `servo_{j,c}p` | goal       | `V_pid` or n/a   | `F_pid` or n/a |
-     | `servo_{j,c}v` | n/a        | goal             | `F_pid` or n/a |
+     | `servo_{j,c}p` | goal       | `V_llc` or n/a   | `F_llc` or n/a |
+     | `servo_{j,c}v` | n/a        | goal             | `F_llc` or n/a |
      | `servo_{j,c}f` | n/a        | n/a              | goal           |
-     | `interp_{j,c}p`| `p(t)`     | `V_pid` or `v(t)`| `F_pid` or n/a |
-     | `interp_{j,c}v`| n/a        | `V_pid` or `v(t)`| `F_pid` or n/a |
+     | `interp_{j,c}p`| `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
+     | `interp_{j,c}v`| n/a        | `V_llc` or `v(t)`| `F_llc` or n/a |
      | `interp_{j,c}f`| n/a        | n/a              | `f(t)`         |
-     | `move_{j,c}p`  | `p(t)`     | `V_pid` or `v(t)`| `F_pid` or n/a |
+     | `move_{j,c}p`  | `p(t)`     | `V_llc` or `v(t)`| `F_llc` or n/a |
 
 
 ### `servoed_cp`, cartesian position goal (low-level controller)
@@ -208,11 +208,39 @@ TODO, should just report the goal in `interp_{j,c}v`
 ## Motion commands
 
 ### `servo_jp`, set position joint goal (low-level)
+ * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
+ * **Specification:**
+   * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
+   * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
+   * `string name[]`: array of joint names [_not used but recommended_]
+   * `float64 position[]`: array of goal joint positions [_required_]
+   * `float64 velocity[]`: array of goal joint velocities [_not used_]
+   * `float64 effort[]`: array of goal joint efforts [_not used_]
+ * **Notes:**
+   * These commands are pre-emptive, the latest command received will set the position goal used by the low-level controller. 
+   * `stamp`, `frame_id` and `name` are not used by the command so they could be left empty.  It is nevertheless recommended to use them for data collection or further validation. 
 
 ### `servo_jv`, set velocity joint goal (low-level)
+
+ * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
+ * **Specification:**
+   * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
+   * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
+   * `string name[]`: array of joint names [_not used but recommended_]
+   * `float64 position[]`: array of goal joint positions [_not used_]
+   * `float64 velocity[]`: array of goal joint velocities [_required_]
+   * `float64 effort[]`: array of goal joint efforts [_not used_]
 
 ### `servo_jf`, set effort joint goal (low-level)
 
 ### `interp_jp`, set position joint goal (with interpolation)
 
 ### `move_jp`, set position joint goal (with trajectory generation)
+ * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
+ * **Specification:**
+   * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
+   * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
+   * `string name[]`: array of joint names [_not used but recommended_]
+   * `float64 position[]`: array of goal joint positions [_required_]
+   * `float64 velocity[]`: array of goal joint velocities [_not used_]
+   * `float64 effort[]`: array of goal joint efforts [_not used_]
