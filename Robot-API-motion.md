@@ -46,19 +46,19 @@ All these commands can be defined either in the cartesian or joint space.
 Direct access to the low-level controller:
   * **Use case:** User has a smooth and continuous trajectory coming from a master arm or recorded trajectory and can send commands at a high rate. 
   * **Type:** These commands can be either position, velocity or effort based.   Positions can be provided as increments from the latest commanded position.
-  * **Continuity:** Users must send continuous commands.  The low-level controller is not required to generate intermediate goals to ensure that the command is feasible (i.e. goal must be close to current state).
-  * **Time:** Users are expected to send commands periodically at a rate close to the low-level rate.  These commands commands are preemptive.
+  * **Continuity:** Users should send continuous commands.  The low-level controller is not required to generate intermediate goals to ensure that the command is feasible (i.e., goal should be close to current state). The low-level controller can enforce limits, e.g., reject a command if the increment from the previous command is greater than a defined threshold.
+  * **Time:** Users are expected to send commands periodically at a rate close to the low-level rate.  These commands are preemptive.
 
 ### `interp`
 Simple interpolation:
-  * **Use case:** User has a smooth trajectory coming from a master arm, recorded trajectory and but **can't** send commands at a high rate (e.g. 50Hz visual tracking, remote tele-operation).
+  * **Use case:** User has a smooth trajectory coming from a master arm or recorded trajectory, but **cannot** send commands at a high rate (e.g., 50Hz visual tracking, remote tele-operation).
   * **Type:** These commands are position based, either absolute or incremental.
   * **Continuity:** Users must send continuous commands.  The low-level controller will compute intermediary positions to smooth the motion.
   * **Time:** Users are expected to send commands periodically at a rate lower than the low-level controller.  The velocity of the motion is defined by the user commands.  These commands are preemptive.
 
 ### `move`
 Move with trajectory generation:
-  * **Use case:** User wants to move to a given position and stop there (e.g. home position, pick and place)
+  * **Use case:** User wants to move to a given position and stop there (e.g., home position, pick and place)
   * **Type:** These commands are position based, either absolute or incremental.
   * **Continuity:** Users must send feasible commands.  The low-level controller will compute a complete trajectory to move from the current state (position and velocity) to the desired goal.
   * **Time:** Users are expected to send a single command and wait for completion before sending a new one.  Time of execution is defined by the trajectory generation parameters (acceleration and velocity).
