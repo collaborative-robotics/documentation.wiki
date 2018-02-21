@@ -79,10 +79,7 @@ Command names are based on the space, type and control level.   The prefix ident
 
 ### Data validity
 
-The following convention is used to mark some data as invalid or unavailable:
- * For a joint values, the size of the array is set to zero
- * For a cartesian pose, all the orientation quaternion is set to zero
- * ?? and what should we do for other??   Maybe use frame-id ("invalid") or time stamp (0)   
+For all query commands, it might be necessary to indicate that the data is not valid.  For all invalid data, the field `time Header.stamp` should be set to 0.  Since it is not necessary to keep publishing invalid data, it is recommended to not publish on the corresponding topic until the data becomes valid again.   To allow new ROS node to detect invalid data, the ROS topic should be latched.  See [ROS publisher options](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers#Publisher_Options).    
 
 ## Overview
 
@@ -92,33 +89,44 @@ The following convention is used to mark some data as invalid or unavailable:
 
 # Detailed API
 
+## General requirements
+
+* For temporarily unavailable data, set the `time header.stamp` to 0.  For commands not supported at all by the robot, make sure the topic is not available. 
+
+* For all topics using `sensor_msgs/JointState`, all the non-empty dynamic vectors must have the same size and the size must match the number of joints on the robot used.  If a subset of the information is not available, the corresponding vector (`name`, `position`, `velocity` or `effort`) should be empty, i.e. of size 0.
+
 ## Query commands
 
 ### `measured_js`, measured joint state
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
-   * `time Header.stamp`: time of measurement [_required_]
+   * `time header.stamp`: time of measurement [_required_]
+   * `string header.frame_id`: reference frame (this should match the `header.frame_id` string in `measured_cp`) [_required_]
    * `string name[]`: array of joint names [_required_]
    * `float64 position[]`: array of measured joint positions [_required_]
    * `float64 velocity[]`: array of measured joint velocities [_optional_]
    * `float64 effort[]`: array of measured joint efforts [_optional_]
  * **Notes:**
-   * The low-level controller can set all vectors sizes to zero to indicate an invalid joint state (e.g. robot not yet calibrated or powered).
    * `velocity` should be provided if the low-level controller has the ability to perform velocity estimation.
    * `effort` should be provided if the low-level controller has torque sensors or current feedback per joints.
-   * Size of all non-empty vectors must match.
 
 ### `measured_cp`, measured cartesian position
- * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/kinetic/api/geometry_msgs/html/msg/TransformStamped.html)
+ * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html)
  * **Specification:**
-   * `time Header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [_required_]
-   * `string Header.frame_id`: reference frame [_required_]
+   * `time header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [_required_]
+   * `string header.frame_id`: reference frame [_required_]
    * `string frame_id`: moving frame [_required_]
-   * `Transform transform`: `translation` and `rotation` for the measured cartesian position (e.g. forward kinematics based on measured joint position) [_required_]
- * **Notes:**
-   * The low-level controller can set the `transform.rotation` quaternion to zero to indicate an invalid cartesian position.
+   * `Transform transform`: `translation` and `rotation` for the measured cartesian position (e.g. forward kinematics based on measured joint position from `measured_js`) [_required_]
 
 ### `measured_cv`, measured cartesian velocity (twist)
+ * **Payload:** [geometry_msgs/TwistStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TwistStamped.html)
+ * **Specification:**
+   * `time header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint velocity, the time stamp should be the same as `measured_js` [_required_]
+   * `string header.frame_id`: reference frame, see `measured_cp` [_required_]
+   * `string frame_id`: moving frame, see `measured_cp` [_required_]
+   * `Twist twist`: `linear` and `angular` components for the measured cartesian velocities (e.g. Jacobian applied to measured joint velocities) [_required_]
+ * **Notes:**
+   * This command will not be available if the low-level controller doesn't have a way to estimate joint velocity.
 
 ### `measured_cf`, measured cartesian force (wrench)
 
