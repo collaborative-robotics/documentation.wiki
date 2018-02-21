@@ -148,7 +148,7 @@ For all query commands, it might be necessary to indicate that the data is not v
    * `string name[]`: array of joint names [_required_]
    * `float64 position[]`: array of goal joint positions [_see notes_]
    * `float64 velocity[]`: array of goal joint velocities [_see notes_]
-   * `float64 effort[]`: array of goal joint efforts [_see notes]
+   * `float64 effort[]`: array of goal joint efforts [_see notes_]
  * **Notes:**
    * At least one of the 3 vectors (`position`, `velocity` and `effort`) should be used.
    * If the low-level controller is voltage based, `velocity` should be computed based on the commanded voltage (`V_pid`).   If the low-level controller is current based, `effort` should be computed based on the commanded current (`F_pid`).
@@ -158,28 +158,53 @@ For all query commands, it might be necessary to indicate that the data is not v
 
      | command level  | `position` | `velocity`       | `effort`       |
      |----------------|------------|------------------|----------------|
-     | `servo_{j,c}p` | goal       | `V_pid` or n\a   | `F_pid` or n/a |
+     | `servo_{j,c}p` | goal       | `V_pid` or n/a   | `F_pid` or n/a |
      | `servo_{j,c}v` | n/a        | goal             | `F_pid` or n/a |
      | `servo_{j,c}f` | n/a        | n/a              | goal           |
      | `interp_{j,c}p`| `p(t)`     | `V_pid` or `v(t)`| `F_pid` or n/a |
      | `interp_{j,c}v`| n/a        | `V_pid` or `v(t)`| `F_pid` or n/a |
      | `interp_{j,c}f`| n/a        | n/a              | `f(t)`         |
-     | `move_{j,c}f`  | `p(t)`     | `V_pid` or v(t)` | `F_pid` or n/a |
+     | `move_{j,c}p`  | `p(t)`     | `V_pid` or `v(t)`| `F_pid` or n/a |
 
 
 ### `servoed_cp`, cartesian position goal (low-level controller)
+ * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html)
+ * **Specification:**
+   * `time header.stamp`: see `servoed_js` [_required_]
+   * `string header.frame_id`: reference frame [_required_]
+   * `string frame_id`: moving frame [_required_]
+   * `Transform transform`: `translation` and `rotation` for the commanded cartesian position (e.g. forward kinematics based on joint positions from `servoed_js`) [_required_]
+ * **Notes:**
+   * This query is valid only if the `position` field in `servoed_js` is valid, i.e. when the motion commands are position based, i.e. `{servo,interp,move}_{j,c}p`.  For all other motion commands, the data should be marked as invalid by zeroing the `time header.stamp`.  
 
 ### `servoed_cv`, cartesian velocity goal (low-level controller)
 
+TODO, similar notes to `servoed_cp`
+
 ### `servoed_cf`, cartesian force goal (low-level controller)
+
+TODO, similar notes to `servoed_cp`
 
 ### `commanded_js`, joint goal (mid-level controller) 
 
-? should we provide velocity and/or acceleration used for interpolation or trajectory generation ?
-
+TODO, should just report the end goal of `{interp,move}_{c,j}{p,v,f}`
+ 
 ### `commanded_cp`, cartesian position goal (mid-level controller)
+
+TODO, should just report the goal in `{interp,move}_{j,c}p`
 
 ### `commanded_cv`, cartesian position goal (mid-level controller)
 
-? velocity based on interp and/or trajectory generator ?
+TODO, should just report the goal in `interp_{j,c}v`
+
 ## Motion commands
+
+### `servo_jp`, set position joint goal (low-level)
+
+### `servo_jv`, set velocity joint goal (low-level)
+
+### `servo_jf`, set effort joint goal (low-level)
+
+### `interp_jp`, set position joint goal (with interpolation)
+
+### `move_jp`, set position joint goal (with trajectory generation)
