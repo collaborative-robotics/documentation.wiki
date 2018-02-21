@@ -86,7 +86,10 @@ Command names are based on the space, type and control level.   The prefix ident
 
 ### Data validity
 
-For all query commands, it might be necessary to indicate that the data is not valid.  For all invalid data, the field `time Header.stamp` should be set to 0.  Since it is not necessary to keep publishing invalid data, it is recommended to not publish on the corresponding topic until the data becomes valid again.   To allow new ROS node to detect invalid data, the ROS topic should be latched.  See [ROS publisher options](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers#Publisher_Options).    
+For all query commands, it might be necessary to indicate that the data is not valid.  For all invalid data, the header timestamp should be set to 0 (recall that the timestamp represents an absolute time since January 1, 1970).
+
+_ROS Specific:_ The header timestamp is the field `time Header.stamp`.
+Since it is not necessary to keep publishing invalid data, it is recommended to not publish on the corresponding topic until the data becomes valid again.   To allow new a ROS node to detect invalid data, the ROS topic should be latched.  See [ROS publisher options](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers#Publisher_Options).    
 
 ## Overview
 
