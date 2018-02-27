@@ -28,10 +28,21 @@
     - [`goal_cv`, cartesian position goal (mid-level controller)](#goal_cv-cartesian-position-goal-mid-level-controller)
   - [Motion commands](#motion-commands-1)
     - [`servo_jp`, set position joint setpoint (low-level)](#servo_jp-set-position-joint-setpoint-low-level)
+    - [`servo_ji`, set position joint incremental setpoint (low-level)](#servo_ji-set-position-joint-incremental-setpoint-low-level)
     - [`servo_jv`, set velocity joint setpoint (low-level)](#servo_jv-set-velocity-joint-setpoint-low-level)
     - [`servo_jf`, set effort joint setpoint (low-level)](#servo_jf-set-effort-joint-setpoint-low-level)
-    - [`interpolate_jp`, set position joint setpoint (with interpolation)](#interpolate_jp-set-position-joint-setpoint-with-interpolation)
-    - [`move_jp`, set position joint setpoint (with trajectory generation)](#move_jp-set-position-joint-setpoint-with-trajectory-generation)
+    - [`servo_cp`, set position cartesian setpoint (low-level)](#servo_cp-set-position-cartesian-setpoint-low-level)
+    - [`servo_cv`, set velocity cartesian setpoint (low-level)](#servo_cv-set-velocity-cartesian-setpoint-low-level)
+    - [`servo_cf`, set effort cartesian setpoint (low-level)](#servo_cf-set-effort-cartesian-setpoint-low-level)
+    - [`interpolate_jp`, set position joint goal (with interpolation)](#interpolate_jp-set-position-joint-goal-with-interpolation)
+    - [`interpolate_ji`, set position joint incremental goal (with interpolation)](#interpolate_ji-set-position-joint-incremental-goal-with-interpolation)
+    - [`interpolate_jv`, set velocity joint goal (with interpolation)](#interpolate_jv-set-velocity-joint-goal-with-interpolation)
+    - [`interpolate_jf`, set effort joint goal (with interpolation)](#interpolate_jf-set-effort-joint-goal-with-interpolation)
+    - [`interpolate_cp`, set position cartesian goal (with interpolation)](#interpolate_cp-set-position-cartesian-goal-with-interpolation)
+    - [`interpolate_cv`, set velocity cartesian goal (with interpolation)](#interpolate_cv-set-velocity-cartesian-goal-with-interpolation)
+    - [`interpolate_cf`, set effort cartesian goal (with interpolation)](#interpolate_cf-set-effort-cartesian-goal-with-interpolation)
+    - [`move_jp`, set position joint goal (with trajectory generation)](#move_jp-set-position-joint-goal-with-trajectory-generation)
+    - [`move_cp`, set position cartesian goal (with trajectory generation)](#move_cp-set-position-cartesian-goal-with-trajectory-generation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -56,7 +67,7 @@ Direct access to the low-level controller:
 Simple interpolation:
   * **Use cases:**
     * User has a smooth trajectory coming from a master arm or recorded trajectory, but **cannot** send commands at a high rate (e.g., 50Hz visual tracking, remote tele-operation).
-    * In general, similar usage as `servo` but the application can not send commands fast enough to provide a smooth command so the low-level controller needs to interpolate the user commands (smooths but adds latency). 
+    * In general, similar usage as `servo` but the application can not send commands fast enough to provide a smooth command so the low-level controller needs to interpolate the user commands (smooths but adds latency).
   * **Type:** These commands are position based, either absolute or incremental.
   * **Continuity:** Users must send continuous commands.  The low-level controller will compute intermediary positions to smooth the motion.
   * **Time:** Users are expected to send commands periodically at a rate lower than the low-level controller.  The velocity of the motion is defined by the user commands.  These commands are preemptive.
@@ -94,7 +105,7 @@ Command names are based on the space, type and control level.   The prefix ident
 For all query commands, it might be necessary to indicate that the data is not valid.  For all invalid data, the header timestamp should be set to 0 (recall that the timestamp represents an absolute time since January 1, 1970).
 
 _ROS Specific:_ The header timestamp is the field `time Header.stamp`.
-Since it is not necessary to keep publishing invalid data, it is recommended to not publish on the corresponding topic until the data becomes valid again.   To allow new a ROS node to detect invalid data, the ROS topic should be latched.  See [ROS publisher options](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers#Publisher_Options).    
+Since it is not necessary to keep publishing invalid data, it is recommended to not publish on the corresponding topic until the data becomes valid again.   To allow new a ROS node to detect invalid data, the ROS topic should be latched.  See [ROS publisher options](http://wiki.ros.org/roscpp/Overview/Publishers%20and%20Subscribers#Publisher_Options).
 
 ## Overview
 
@@ -106,7 +117,7 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
 
 ## General requirements
 
-* For temporarily unavailable data, set the `time header.stamp` to 0.  For commands not supported at all by the robot, make sure the topic is not available. 
+* For temporarily unavailable data, set the `time header.stamp` to 0.  For commands not supported at all by the robot, make sure the topic is not available.
 
 * For all topics using `sensor_msgs/JointState`, all the non-empty dynamic vectors must have the same size and the size must match the number of joints on the robot used.  If a subset of the information is not available, the corresponding vector (`name`, `position`, `velocity` or `effort`) should be empty, i.e. of size 0.
 
@@ -168,7 +179,7 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
       * If the controller hardware implements motor current (torque or effort) control, the low-level controller will convert a specified `position` or `velocity` setpoint to an `effort` setpoint, `F_llc`. In this case, the `effort` setpoint can also be included.
       * If the controller hardware implements position control, the low-level controller will integrate a `velocity` setpoint to become a `position` setpoint. In this case, both the `position` and `velocity` setpoint could be included.
    * When using the commands `interpolate` or `move`, `position` and `velocity` at time `t` should be computed by the interpolator or the trajectory generator (`p(t)` and `v(t)`).
-   * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian for `velocity` and `effort`). 
+   * If the command is defined in cartesian space, the corresponding joint space value should be provided (inverse kinematics for `position`, use Jacobian for `velocity` and `effort`).
    * Summary:
 
      | command level  | `position` | `velocity`       | `effort`       |
@@ -190,7 +201,7 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
    * `string frame_id`: moving frame [_required_]
    * `Transform transform`: `translation` and `rotation` for the commanded cartesian position (e.g. forward kinematics based on joint positions from `setpoint_js`) [_required_]
  * **Notes:**
-   * This query is valid only if the `position` field in `setpoint_js` is valid, i.e. when the motion commands are position based, i.e. `{servo,interpolate,move}_{j,c}p`.  For all other motion commands, the data should be marked as invalid by zeroing the `time header.stamp`.  
+   * This query is valid only if the `position` field in `setpoint_js` is valid, i.e. when the motion commands are position based, i.e. `{servo,interpolate,move}_{j,c}p`.  For all other motion commands, the data should be marked as invalid by zeroing the `time header.stamp`.
 
 ### `setpoint_cv`, cartesian velocity setpoint (low-level controller)
 
@@ -200,10 +211,10 @@ TODO, similar notes to `setpoint_cp`
 
 TODO, similar notes to `setpoint_cp`
 
-### `goal_js`, joint goal (mid-level controller) 
+### `goal_js`, joint goal (mid-level controller)
 
 TODO, should just report the end goal of `{interpolate,move}_{c,j}{p,v,f}`
- 
+
 ### `goal_cp`, cartesian position goal (mid-level controller)
 
 TODO, should just report the goal in `{interpolate,move}_{j,c}p`
@@ -224,8 +235,20 @@ TODO, should just report the goal in `interpolate_{j,c}v`
    * `float64 velocity[]`: [_not used_]
    * `float64 effort[]`: [_not used_]
  * **Notes:**
-   * These commands are pre-emptive, the latest command received will set the position setpoint used by the low-level controller. 
-   * `stamp`, `frame_id` and `name` are not used by the command so they could be left empty.  It is nevertheless recommended to use them for data collection or further validation. 
+   * These commands are pre-emptive, the latest command received will set the position setpoint used by the low-level controller.
+   * `stamp`, `frame_id` and `name` are not used by the command so they could be left empty.  It is nevertheless recommended to use them for data collection or further validation.
+
+### `servo_ji`, set position joint incremental setpoint (low-level)
+ * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
+ * **Specification:**
+   * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
+   * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
+   * `string name[]`: array of joint names [_not used but recommended_]
+   * `float64 position[]`: array of setpoint joint position increments [_required_]
+   * `float64 velocity[]`: [_not used_]
+   * `float64 effort[]`: [_not used_]
+ * **Notes:**
+   * See `servo_jp`.
 
 ### `servo_jv`, set velocity joint setpoint (low-level)
 
@@ -240,9 +263,27 @@ TODO, should just report the goal in `interpolate_{j,c}v`
 
 ### `servo_jf`, set effort joint setpoint (low-level)
 
-### `interpolate_jp`, set position joint setpoint (with interpolation)
+### `servo_cp`, set position cartesian setpoint (low-level)
 
-### `move_jp`, set position joint setpoint (with trajectory generation)
+### `servo_cv`, set velocity cartesian setpoint (low-level)
+
+### `servo_cf`, set effort cartesian setpoint (low-level)
+
+### `interpolate_jp`, set position joint goal (with interpolation)
+
+### `interpolate_ji`, set position joint incremental goal (with interpolation)
+
+### `interpolate_jv`, set velocity joint goal (with interpolation)
+
+### `interpolate_jf`, set effort joint goal (with interpolation)
+
+### `interpolate_cp`, set position cartesian goal (with interpolation)
+
+### `interpolate_cv`, set velocity cartesian goal (with interpolation)
+
+### `interpolate_cf`, set effort cartesian goal (with interpolation)
+
+### `move_jp`, set position joint goal (with trajectory generation)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
    * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
@@ -251,3 +292,5 @@ TODO, should just report the goal in `interpolate_{j,c}v`
    * `float64 position[]`: array of goal joint positions [_required_]
    * `float64 velocity[]`: [_not used_]
    * `float64 effort[]`: [_not used_]
+
+### `move_cp`, set position cartesian goal (with trajectory generation)
