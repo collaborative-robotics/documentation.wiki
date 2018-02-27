@@ -39,10 +39,13 @@
     - [`interpolate_jv`, set velocity joint goal (with interpolation)](#interpolate_jv-set-velocity-joint-goal-with-interpolation)
     - [`interpolate_jf`, set effort joint goal (with interpolation)](#interpolate_jf-set-effort-joint-goal-with-interpolation)
     - [`interpolate_cp`, set position cartesian goal (with interpolation)](#interpolate_cp-set-position-cartesian-goal-with-interpolation)
+    - [`interpolate_ci`, set position cartesian incremental goal (with interpolation)](#interpolate_ci-set-position-cartesian-incremental-goal-with-interpolation)
     - [`interpolate_cv`, set velocity cartesian goal (with interpolation)](#interpolate_cv-set-velocity-cartesian-goal-with-interpolation)
     - [`interpolate_cf`, set effort cartesian goal (with interpolation)](#interpolate_cf-set-effort-cartesian-goal-with-interpolation)
     - [`move_jp`, set position joint goal (with trajectory generation)](#move_jp-set-position-joint-goal-with-trajectory-generation)
     - [`move_cp`, set position cartesian goal (with trajectory generation)](#move_cp-set-position-cartesian-goal-with-trajectory-generation)
+    - [`move_ji`, set position joint incremental goal (with trajectory generation)](#move_ji-set-position-joint-incremental-goal-with-trajectory-generation)
+    - [`move_ci`, set position cartesian incremental goal (with trajectory generation)](#move_ci-set-position-cartesian-incremental-goal-with-trajectory-generation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -279,6 +282,8 @@ TODO, should just report the goal in `interpolate_{j,c}v`
 
 ### `interpolate_cp`, set position cartesian goal (with interpolation)
 
+### `interpolate_ci`, set position cartesian incremental goal (with interpolation)
+
 ### `interpolate_cv`, set velocity cartesian goal (with interpolation)
 
 ### `interpolate_cf`, set effort cartesian goal (with interpolation)
@@ -294,3 +299,15 @@ TODO, should just report the goal in `interpolate_{j,c}v`
    * `float64 effort[]`: [_not used_]
 
 ### `move_cp`, set position cartesian goal (with trajectory generation)
+
+### `move_ji`, set position joint incremental goal (with trajectory generation)
+ * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
+ * **Specification:**
+   * `time Header.stamp`: time associated to the `servo` command [_not used but recommended_]
+   * `string header.frame_id`: reference frame, see `measured_js` [_not used but recommended_]
+   * `string name[]`: array of joint names [_not used but recommended_]
+   * `float64 position[]`: array of goal joint position increments [_required_]
+   * `float64 velocity[]`: [_not used_]
+   * `float64 effort[]`: [_not used_]
+
+### `move_ci`, set position cartesian incremental goal (with trajectory generation)
