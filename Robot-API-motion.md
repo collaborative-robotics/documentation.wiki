@@ -32,6 +32,7 @@
     - [`servo_jv`, set velocity joint setpoint (low-level)](#servo_jv-set-velocity-joint-setpoint-low-level)
     - [`servo_jf`, set effort joint setpoint (low-level)](#servo_jf-set-effort-joint-setpoint-low-level)
     - [`servo_cp`, set position cartesian setpoint (low-level)](#servo_cp-set-position-cartesian-setpoint-low-level)
+    - [`servo_ci`, set position cartesian incremental setpoint (low-level)](#servo_ci-set-position-cartesian-incremental-setpoint-low-level)
     - [`servo_cv`, set velocity cartesian setpoint (low-level)](#servo_cv-set-velocity-cartesian-setpoint-low-level)
     - [`servo_cf`, set effort cartesian setpoint (low-level)](#servo_cf-set-effort-cartesian-setpoint-low-level)
     - [`interpolate_jp`, set position joint goal (with interpolation)](#interpolate_jp-set-position-joint-goal-with-interpolation)
@@ -43,8 +44,8 @@
     - [`interpolate_cv`, set velocity cartesian goal (with interpolation)](#interpolate_cv-set-velocity-cartesian-goal-with-interpolation)
     - [`interpolate_cf`, set effort cartesian goal (with interpolation)](#interpolate_cf-set-effort-cartesian-goal-with-interpolation)
     - [`move_jp`, set position joint goal (with trajectory generation)](#move_jp-set-position-joint-goal-with-trajectory-generation)
-    - [`move_cp`, set position cartesian goal (with trajectory generation)](#move_cp-set-position-cartesian-goal-with-trajectory-generation)
     - [`move_ji`, set position joint incremental goal (with trajectory generation)](#move_ji-set-position-joint-incremental-goal-with-trajectory-generation)
+    - [`move_cp`, set position cartesian goal (with trajectory generation)](#move_cp-set-position-cartesian-goal-with-trajectory-generation)
     - [`move_ci`, set position cartesian incremental goal (with trajectory generation)](#move_ci-set-position-cartesian-incremental-goal-with-trajectory-generation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -268,6 +269,8 @@ TODO, should just report the goal in `interpolate_{j,c}v`
 
 ### `servo_cp`, set position cartesian setpoint (low-level)
 
+### `servo_ci`, set position cartesian incremental setpoint (low-level)
+
 ### `servo_cv`, set velocity cartesian setpoint (low-level)
 
 ### `servo_cf`, set effort cartesian setpoint (low-level)
@@ -298,8 +301,6 @@ TODO, should just report the goal in `interpolate_{j,c}v`
    * `float64 velocity[]`: [_not used_]
    * `float64 effort[]`: [_not used_]
 
-### `move_cp`, set position cartesian goal (with trajectory generation)
-
 ### `move_ji`, set position joint incremental goal (with trajectory generation)
  * **Payload:** [sensor_msgs/JointState](http://docs.ros.org/api/sensor_msgs/html/msg/JointState.html)
  * **Specification:**
@@ -309,5 +310,7 @@ TODO, should just report the goal in `interpolate_{j,c}v`
    * `float64 position[]`: array of goal joint position increments [_required_]
    * `float64 velocity[]`: [_not used_]
    * `float64 effort[]`: [_not used_]
+
+### `move_cp`, set position cartesian goal (with trajectory generation)
 
 ### `move_ci`, set position cartesian incremental goal (with trajectory generation)
