@@ -125,6 +125,8 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
 
 * For all topics using `sensor_msgs/JointState`, all the non-empty dynamic vectors must have the same size and the size must match the number of joints on the robot used.  If a subset of the information is not available, the corresponding vector (`name`, `position`, `velocity` or `effort`) should be empty, i.e. of size 0.
 
+* When using ROS, all query commands related to the robot telemetry should be implemented as publishers on the robot side.
+
 ## Query commands
 
 ### `measured_js`, measured joint state
