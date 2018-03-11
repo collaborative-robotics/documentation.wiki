@@ -92,7 +92,7 @@ Command names are based on the space, type and control level.   The prefix ident
  * Space: `j` (joint), `c` (cartesian)
  * Type:
    * Joint: `s` (state: position, velocity **and** effort)
-   * Cartesian: `p` (pose), `v` (twist), `r` (relative pose), `f` (wrench)
+   * Cartesian: `p` (pose), `v` (twist), `f` (wrench)
  * Level:
    * Measured: `measured` (physical measure from sensors)
    * Low-level: `setpoint` (current `servo` setpoint)
@@ -101,7 +101,7 @@ Command names are based on the space, type and control level.   The prefix ident
 ### Motion commands
 
  * Space: `j` (joint), `c` (cartesian)
- * Type: `p` (position or pose), `v` (velocity or twist), `r` (relative position or pose), `f` (force, wrench or effort)
+ * Type: `p` (position or pose), `r` (relative position or pose), `v` (velocity or twist), `f` (force, wrench or effort)
  * Control level: `servo` (low-level), `interpolate` (basic interpolation), `move` (full trajectory planning)
 
 ### Data validity
