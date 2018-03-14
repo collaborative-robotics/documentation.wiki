@@ -1,4 +1,4 @@
-Welcome to the documentation wiki!
+# Collaborative Robotics Toolkit (CRTK)
 
 [Robot API](https://github.com/collaborative-robotics/documentation/wiki/Robot-API)
 
