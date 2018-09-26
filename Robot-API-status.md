@@ -1,14 +1,18 @@
-# Overview
+# Querying and Changing the Robot State
 
-A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these **meta-states**. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state.
+## Overview
+
+A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these *meta-states*. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state. In addition, we consider common robot *operating modes*, such as homing and moving.
 
 ## Robot Meta-States
 
-The robot meta-states (hereafter called states) are illustrated in the following notional state machine:
+The four robot *meta-states* (hereafter called states) are illustrated in the following notional state machine:
 
 <img src="/collaborative-robotics/documentation/wiki/images/robot-states.png" alt="Notional robot state machine" width="650"/>
 
-For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. The following subsections describe the states.
+For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. In addition, the figure above shows the two *operating modes*, HOMING and MOVING, that are contained within the ENABLED state.
+
+The following subsections describe the states.
 
 ### DISABLED
 
