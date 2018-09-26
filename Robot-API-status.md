@@ -1,12 +1,12 @@
 # Overview
 
-A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these **meta-states**. Thus, CRTK defines commands to initiate transitions from one meta-state to another to query the current meta-state.
+A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these **meta-states**. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state.
 
 ## Robot Meta-States
 
 The robot meta-states (hereafter called states) are illustrated in the following notional state machine:
 
-![Notional robot state machine (for illustration only)](/collaborative-robotics/documentation/wiki/images/robot-states.png)
+<img src="/collaborative-robotics/documentation/wiki/images/robot-states.png" alt="Notional robot state machine" width="650"/>
 
 For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. The following subsections describe the states.
 
@@ -46,7 +46,7 @@ the higher-level software can issue a `disable` command to attempt to transition
 
 The following table indicates the state transitions corresponding to the commands listed in the top row.
 
-![State transitions and commands](/collaborative-robotics/documentation/wiki/images/state-transitions.png)
+<img src="/collaborative-robotics/documentation/wiki/images/state-transitions.png" alt="State transitions and commands" width="700"/>
 
 1. Immediate transition to HOMED if robot does not require homing.
 2. `home` command initiates homing sequence; system remains in ENABLED state until it completes.
@@ -55,4 +55,5 @@ The following table indicates the state transitions corresponding to the command
 
 The following table indicates the results of the state query commands listed in the top row.
 
-![State query commands](/collaborative-robotics/documentation/wiki/images/state-queries.png)
+<img src="/collaborative-robotics/documentation/wiki/images/state-queries.png" alt="State query commands" width="600"/>
+
