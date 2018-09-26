@@ -28,7 +28,7 @@ each motion type.
 
 In this state, the motor power is enabled, but the robot cannot be moved. The system transitions to this
 state in response to a `pause` command or some types of safety violations. Exiting this state requires an
-explicit command, such as `resume` to return to the HOMING or ENABLED state.
+explicit command, such as `resume` to return to the ENABLED state.
 
 ### FAULT
 
@@ -41,7 +41,7 @@ the higher-level software can issue a `disable` command to attempt to transition
 
 The following table indicates the state transitions corresponding to the commands listed in the top row.
 
-<img src="/collaborative-robotics/documentation/wiki/images/state-transitions.png" alt="State transitions and commands" width="700"/>
+<img src="/collaborative-robotics/documentation/wiki/images/state-transitions.png" alt="State transitions and commands" width="600"/>
 
 In addition to the commands in the above table, there is a `home` command to initiate the homing sequence and an `unhome` command to reset the home flag. Motion commands are documented [here](/collaborative-robotics/documentation/wiki/Robot-API-motion).
 
