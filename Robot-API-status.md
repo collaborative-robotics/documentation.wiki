@@ -38,7 +38,7 @@ explicit command, such as `resume` to return to the HOMING or ENABLED state.
 ### FAULT
 
 The robot enters the FAULT state when a fault condition (safety violation) causes the motor power to be disabled.
-If robot system is able to monitor the fault condition, the system will remain in this state until the fault is cleared;
+If the robot system is able to monitor the fault condition, the system will remain in this state until the fault is cleared;
 once cleared, the system transitions to the DISABLED state. If the system cannot monitor the fault condition,
 the higher-level software can issue a `disable` command to attempt to transition to the DISABLED state.
 
