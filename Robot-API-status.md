@@ -13,6 +13,8 @@ For clarity, all state names are UPPER-CASE and commands to transition between s
 ### DISABLED
 
 In this state, the drive (motor) power is disabled. This is typically the initial state of the robot.
+If, however, there is a fault condition that would prevent the robot from being powered on (via the `enable`
+command), the system should transition to the FAULT state.
 
 ### ENABLED
 
@@ -30,12 +32,27 @@ In this state, the motor power is enabled, but the robot cannot be moved. The sy
 state in response to a `pause` command or some types of safety violations. Exiting this state requires an
 explicit command, such as `resume` to return to the ENABLED state.
 
+Not all robot systems will natively support a PAUSED state, but this can be implemented in the interface
+layer by rejecting certain commands (e.g., motion commands) when the system is in this state.
+
+This state could also be used to indicate that the interface no longer has control of the robot; for example,
+if pre-empted by another controller, such as a teach pendant.
+
 ### FAULT
 
 The robot enters the FAULT state when a fault condition (safety violation) causes the motor power to be disabled.
 If the robot system is able to monitor the fault condition, the system will remain in this state until the fault is cleared;
-once cleared, the system transitions to the DISABLED state. If the system cannot monitor the fault condition,
-the higher-level software can issue a `disable` command to attempt to transition to the DISABLED state.
+once cleared, the system transitions to the DISABLED state.
+
+If the system cannot monitor the fault condition, there are two implementation choices:
+1. The system can transition to the DISABLED state (instead of FAULT), which indicates that motor power is disabled, but there is no known fault condition.
+2. The system can remain in the FAULT state until the application software issues a `disable` command, at which time the system can attempt to transition to the DISABLED state.
+
+Note that the FAULT state is internal and there is no API command to cause the system to transition to this state.
+If the application software detects a safety violation, it can use the `pause` command to stop motion or the
+`disable` command to turn off motor power. The rationale is that the FAULT state is intended to indicate a persisent
+fault condition (detected by the system), whereas the system cannot determine whether an application-level
+fault is persistent.
 
 ## State Transitions
 
@@ -47,8 +64,13 @@ In addition to the commands in the above table, there is a `home` command to ini
 
 ## State Queries
 
-Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. These queries include `is_disabled`, `is_enabled`, `is_paused`, `is_fault`, `is_homing`, and `is_moving`.
+Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. The state queries are `is_disabled`, `is_enabled`, `is_paused`, and `is_fault`. They produce the obvious result, which is that they return True if the robot is in that state and false otherwise (note that these states are mutually exclusive, so exactly one will be True at any given time).
+
+The mode queries are `is_homing` and `is_moving`:
+
+* `is_homing`: True if the robot is ENABLED but not yet finished homing. This does not necessarily imply that the robot is currently performing a homing motion.
+* `is_moving`: True if the robot is currently executing a motion command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be executing a zero velocity command.
 
 In addition, there is an `is_homed` query that indicates whether the homing process has been completed (should return True for a robot that does not require homing).
 
-
+Based on the above, it is possible to define an `is_ready` query that indicates when the robot is ready to accept motion commands. In this case, `is_ready` would be equivalent to `(is_enabled && is_homed)`. To avoid pre-empting an existing motion, one could check `(is_enabled && is_homed && !is_moving)`.
