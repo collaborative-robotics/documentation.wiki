@@ -16,16 +16,11 @@ In this state, the drive (motor) power is disabled. This is typically the initia
 
 ### ENABLED
 
-This state applies to robots that require a homing operation to determine the absolute joint positions.
-In this state, the motor power is enabled and the robot has limited motion capability. For example, it can
-perform homing motions, such as moving until a limit switch is encountered, or it may be able to make relative
-motions in joint space.
-For robots that do not require homing, this state is essentially combined with the HOMED state.
-
-### HOMED
-
-In this state, the motor power is enabled and the robot is able to move, or is already moving. For robots
-that do not require homing, this state is essentially combined with the ENABLED state.
+In this state, the motor power is enabled and the robot is able to move. We identify at least two operating
+modes within this state: HOMING and MOVING. Robots that require homing are initially in the HOMING mode,
+where limited motions are available. For example, the robot can perform homing motions, such as moving until
+a limit switch is encountered, or it may be able to make relative motions in joint space.
+The MOVING mode indicates that a motion command is active.
 Note that specific robot implementations may have several states in this category; for example, a separate state for
 each motion type.
 
@@ -48,12 +43,12 @@ The following table indicates the state transitions corresponding to the command
 
 <img src="/collaborative-robotics/documentation/wiki/images/state-transitions.png" alt="State transitions and commands" width="700"/>
 
-1. Immediate transition to HOMED if robot does not require homing.
-2. `home` command initiates homing sequence; system remains in ENABLED state until it completes.
+In addition to the commands in the above table, there is a `home` command to initiate the homing sequence and an `unhome` command to reset the home flag. Motion commands are documented [here](/collaborative-robotics/documentation/wiki/Robot-API-motion).
 
 ## State Queries
 
-The following table indicates the results of the state query commands listed in the top row.
+Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. These queries include `is_disabled`, `is_enabled`, `is_paused`, `is_fault`, `is_homing`, and `is_moving`.
 
-<img src="/collaborative-robotics/documentation/wiki/images/state-queries.png" alt="State query commands" width="600"/>
+In addition, there is an `is_homed` query that indicates whether the homing process has been completed (should return True for a robot that does not require homing).
+
 
