@@ -1,3 +1,19 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Querying and Changing the Robot State](#querying-and-changing-the-robot-state)
+  - [Overview](#overview)
+  - [Robot Meta-States](#robot-meta-states)
+    - [DISABLED](#disabled)
+    - [ENABLED](#enabled)
+    - [PAUSED](#paused)
+    - [FAULT](#fault)
+  - [State Transitions](#state-transitions)
+  - [State Queries](#state-queries)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Querying and Changing the Robot State
 
 ## Overview
