@@ -72,7 +72,7 @@ Simple interpolation:
   * **Use cases:**
     * User has a smooth trajectory coming from a master arm or recorded trajectory, but **cannot** send commands at a high rate (e.g., 50Hz visual tracking, remote tele-operation).
     * In general, similar usage as `servo` but the application can not send commands fast enough to provide a smooth command so the low-level controller needs to interpolate the user commands (smooths but adds latency).
-  * **Type:** These commands are position based, either absolute or relative.
+  * **Type:** These commands can be either position, velocity or effort based.   Positions can be provided relative from the latest setpoint position.
   * **Continuity:** Users must send continuous commands.  The low-level controller will compute intermediary positions to smooth the motion.
   * **Time:** Users are expected to send commands periodically at a rate lower than the low-level controller.  The velocity of the motion is defined by the user commands.  These commands are preemptive.
 
