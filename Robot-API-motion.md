@@ -113,6 +113,17 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
 
 ## Overview
 
+### Table
+
+ |   | Syntax |
+ |---|--------|
+ |Control level |`servo`: direct real-time stream (pre-emptive)<br>`interpolate`: interpolated stream (pre-emptive)<br>`move`: plan trajectory to goal (pre-emptive), monitor with `is_moving`|
+ |Feedback      |`measured`: sensor feedback<br>`measuredN`: redundant sensor feedback (N=2, 3...)<br>`setpoint`: current setpoint to low-level controller<br>`goal`: most recent `interpolate` or `move` goal|
+ |Space         |`j`: joint<br>`c`: cartesian|
+ |Type          |`p`: position<br>`r`: relative<br>`v`: velocity or twist<br>`f`: generalized force (effort and wrench)<br>`s`: state for joint feedback (includes position, velocity and effort)|
+
+### Diagram
+
 ![Common API overview](/collaborative-robotics/documentation/wiki/images/CommonAPI.png)
 
 ***
