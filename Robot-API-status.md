@@ -18,7 +18,7 @@
 
 ## Overview
 
-A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these *meta-states*. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state. In addition, we consider common robot *operating modes*, such as homing and moving.
+A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these *meta-states*. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state. In addition, we consider common robot *operating modes*, such as homing and moving, though we provide a more generic query called `is_busy` (see below).
 
 ## Robot Meta-States
 
@@ -26,7 +26,7 @@ The four robot *meta-states* (hereafter called states) are illustrated in the fo
 
 <img src="/collaborative-robotics/documentation/wiki/images/robot-states.png" alt="Notional robot state machine" width="650"/>
 
-For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. In addition, the figure above shows the two *operating modes*, HOMING and MOVING, that are contained within the ENABLED state.
+For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. In addition, the figure above shows two *operating modes*, HOMING and MOVING, that are contained within the ENABLED state. These can be inferred from the queries `is_homed` and `is_busy`, as described below.
 
 The following subsections describe the states.
 
@@ -86,10 +86,10 @@ In addition to the commands in the above table, there is a `home` command to ini
 
 Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. The state queries are `is_disabled`, `is_enabled`, `is_paused`, and `is_fault`. They produce the obvious result, which is that they return True if the robot is in that state and false otherwise (note that these states are mutually exclusive, so exactly one will be True at any given time).
 
-The mode queries are `is_homing` and `is_moving`:
+The mode queries are `is_homing`[DEPRECATED] and `is_busy`:
 
-* `is_homing`: True if the robot is ENABLED but not yet finished homing. This does not necessarily imply that the robot is currently performing a homing motion.
-* `is_moving`: True if the robot is currently executing a motion command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be executing a zero velocity command.
+* `is_homing` [DEPRECATED]: True if the robot is ENABLED but not yet finished homing. This does not necessarily imply that the robot is currently performing a homing motion. This query is equivalent to `(is_enabled && !is_homed)`.
+* `is_busy`: True if the robot is currently executing a command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be "moving" at zero velocity. The intent here is to identify cases where the application software may wish to wait before sending the next command.
 
 In addition, there is an `is_homed` query that indicates whether the homing process has been completed (should return True for a robot that does not require homing).
 
