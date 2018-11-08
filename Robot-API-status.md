@@ -18,7 +18,7 @@
 
 ## Overview
 
-A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these *meta-states*. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state. In addition, we consider common robot *operating modes*, such as homing and moving, though we provide a more generic query called `is_busy` (see below).
+A robot controller often includes a state machine to manage different phases of robot operation. CRTK does not mandate the use of a state machine, but there are some basic states that apply to most, if not all, robots. We call these *meta-states*. Thus, CRTK defines commands to initiate transitions from one meta-state to another and to query the current meta-state. In addition, we specify queries whether the robot is homed and/or busy.
 
 ## Robot Meta-States
 
@@ -26,7 +26,7 @@ The four robot *meta-states* (hereafter called states) are illustrated in the fo
 
 <img src="/collaborative-robotics/documentation/wiki/images/robot-states.png" alt="Notional robot state machine" width="650"/>
 
-For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. In addition, the figure above shows two *operating modes*, HOMING and MOVING, that are contained within the ENABLED state. These can be inferred from the queries `is_homed` and `is_busy`, as described below.
+For clarity, all state names are UPPER-CASE and commands to transition between states are lower-case. Although not shown in the figure, state queries are also represented in lower-case. In addition, the figure above shows the BUSY mode, which indicates that the robot is busy completing a specified action (only relevant in the ENABLED state). The HOMED mode is not shown, but is relevant to all states. See the queries `is_homed` and `is_busy` described below.
 
 The following subsections describe the states.
 
@@ -38,11 +38,11 @@ command), the system should transition to the FAULT state.
 
 ### ENABLED
 
-In this state, the motor power is enabled and the robot is able to move. We identify at least two operating
-modes within this state: HOMING and MOVING. Robots that require homing are initially in the HOMING mode,
-where limited motions are available. For example, the robot can perform homing motions, such as moving until
+In this state, the motor power is enabled and the robot is able to move. We identify the BUSY operating
+mode, which indicates that a command is active (see `is_busy` query). Application software may also wish
+to query the `is_homed` mode, since robots that require homing will typically allow limited motions when
+`is_homed` is False. For example, in this mode the robot can perform homing motions, such as moving until
 a limit switch is encountered, or it may be able to make relative motions in joint space.
-The MOVING mode indicates that a motion command is active.
 Note that specific robot implementations may have several states in this category; for example, a separate state for
 each motion type.
 
@@ -66,9 +66,9 @@ once cleared, the system transitions to the DISABLED state.
 
 If the system cannot monitor the fault condition, there are two implementation choices:
 1. The system can transition to the DISABLED state (instead of FAULT), which indicates that motor power is disabled, but there is no known fault condition.
-2. The system can remain in the FAULT state until the application software issues a `disable` command, at which time the system can attempt to transition to the DISABLED state.
+2. The system can remain in the FAULT state until the application software issues a `disable` or `enabled` command, at which time the system can attempt to transition to the DISABLED or ENABLED state, respectively.
 
-Note that the FAULT state is internal and there is no API command to cause the system to transition to this state.
+Note that there is no API command to cause the system to transition to the FAULT state.
 If the application software detects a safety violation, it can use the `pause` command to stop motion or the
 `disable` command to turn off motor power. The rationale is that the FAULT state is intended to indicate a persisent
 fault condition (detected by the system), whereas the system cannot determine whether an application-level
@@ -84,9 +84,9 @@ In addition to the commands in the above table, there is a `home` command to ini
 
 ## State Queries
 
-Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. The state queries are `is_disabled`, `is_enabled`, `is_paused`, and `is_fault`. They produce the obvious result, which is that they return True if the robot is in that state and false otherwise (note that these states are mutually exclusive, so exactly one will be True at any given time).
+Each of the meta-states has a corresponding query command if the robot is in that state. The state queries are `is_disabled`, `is_enabled`, `is_paused`, and `is_fault`. They produce the obvious result, which is that they return True if the robot is in that state and false otherwise (note that these states are mutually exclusive, so exactly one will be True at any given time).
 
-The mode queries are `is_busy` and `is_homed`:
+In addition, the mode queries are `is_busy` and `is_homed`:
 
 * `is_busy`: True if the robot is currently executing a command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be "moving" at zero velocity. The intent here is to identify cases where the application software may wish to wait before sending the next command. The recommended behavior is for the `move` commands to set `is_busy` True while the motion is in progress, but for the `interpolate` and `servo` commands to set `is_busy` False. The `home` command would also set `is_busy` True while the homing motion is in progress.
 
