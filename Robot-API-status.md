@@ -86,11 +86,10 @@ In addition to the commands in the above table, there is a `home` command to ini
 
 Each of the meta-states and operating modes has a corresponding query command if the robot is in that state or mode. The state queries are `is_disabled`, `is_enabled`, `is_paused`, and `is_fault`. They produce the obvious result, which is that they return True if the robot is in that state and false otherwise (note that these states are mutually exclusive, so exactly one will be True at any given time).
 
-The mode queries are `is_homing`[DEPRECATED] and `is_busy`:
+The mode queries are `is_busy` and `is_homed`:
 
-* `is_homing` [DEPRECATED]: True if the robot is ENABLED but not yet finished homing. This does not necessarily imply that the robot is currently performing a homing motion. This query is equivalent to `(is_enabled && !is_homed)`.
-* `is_busy`: True if the robot is currently executing a command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be "moving" at zero velocity. The intent here is to identify cases where the application software may wish to wait before sending the next command.
+* `is_busy`: True if the robot is currently executing a command. Note that the robot might not be physically moving; for example, it may have reached its position destination or it may be "moving" at zero velocity. The intent here is to identify cases where the application software may wish to wait before sending the next command. The recommended behavior is for the `move` commands to set `is_busy` True while the motion is in progress, but for the `interpolate` and `servo` commands to set `is_busy` False. The `home` command would also set `is_busy` True while the homing motion is in progress.
 
-In addition, there is an `is_homed` query that indicates whether the homing process has been completed (should return True for a robot that does not require homing).
+* `is_homed`: True if the homing process has been completed (should return True for a robot that does not require homing).
 
-Based on the above, it is possible to define an `is_ready` query that indicates when the robot is ready to accept motion commands. In this case, `is_ready` would be equivalent to `(is_enabled && is_homed)`. To avoid pre-empting an existing motion, one could check `(is_enabled && is_homed && !is_moving)`.
+Based on the above, it is possible to define an `is_ready` query that indicates when the robot is ready to accept motion commands. In this case, `is_ready` would be equivalent to `(is_enabled && is_homed)`. To avoid pre-empting an existing motion, one could check `(is_enabled && is_homed && !is_busy)`.
