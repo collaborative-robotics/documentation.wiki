@@ -80,10 +80,10 @@ The following table indicates the state transitions corresponding to the command
 
 | command<br>STATE | enable | disable | pause | resume |
 |------------------| -------|---------|-------|--------|
-| DISABLED | ENABLED | DISABLED | DISABLED<br>(invalid) | DISABLED<br>(invalid)|
-| ENABLED | ENABLED | DISABLED | PAUSED | ENABLED<br>(invalid) |
-| PAUSED | PAUSED<br>(invalid) | DISABLED | PAUSED | ENABLED |
-| FAULT | ENABLED<br>(retry) | DISABLED<br>(retry) | FAULT<br>(invalid) | FAULT<br>(invalid) | 
+| **DISABLED** | ENABLED | DISABLED | DISABLED<br>_(invalid)_ | DISABLED<br>_(invalid)_|
+| **ENABLED** | ENABLED | DISABLED | PAUSED | ENABLED<br>_(invalid)_ |
+| **PAUSED** | PAUSED<br>_(invalid)_ | DISABLED | PAUSED | ENABLED |
+| **FAULT** | ENABLED<br>_(retry)_ | DISABLED<br>_(retry)_ | FAULT<br>_(invalid)_ | FAULT<br>_(invalid)_ | 
 
 In addition to the commands in the above table, there is a `home` command to initiate the homing sequence and an `unhome` command to reset the home flag. Motion commands are documented [here](/collaborative-robotics/documentation/wiki/Robot-API-motion).
 
