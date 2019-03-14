@@ -78,7 +78,12 @@ fault is persistent.
 
 The following table indicates the state transitions corresponding to the commands listed in the top row.
 
-<img src="/collaborative-robotics/documentation/wiki/images/state-transitions.png" alt="State transitions and commands" width="600"/>
+| command<br>STATE | enable | disable | pause | resume |
+|------------------| -------|---------|-------|--------|
+| DISABLED | ENABLED | DISABLED | DISABLED<br>(invalid) | DISABLED<br>(invalid)|
+| ENABLED | ENABLED | DISABLED | PAUSED | ENABLED<br>(invalid) |
+| PAUSED | PAUSED<br>(invalid) | DISABLED | PAUSED | ENABLED |
+| FAULT | ENABLED<br>(retry) | DISABLED<br>(retry) | FAULT<br>(invalid) | FAULT<br>(invalid) | 
 
 In addition to the commands in the above table, there is a `home` command to initiate the homing sequence and an `unhome` command to reset the home flag. Motion commands are documented [here](/collaborative-robotics/documentation/wiki/Robot-API-motion).
 
