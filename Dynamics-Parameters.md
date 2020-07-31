@@ -20,6 +20,7 @@ These are three links of the RAVEN-II robot system. The dynamics parameters for 
 
 ### **Link1**:
 - Coordinate system: Frame1
+- Length = 0.8 (meters)
 - Actual mass = 503.07     (grams)
 - Calculated mass = 252.75 (grams)
 - Volume = 211338.69       (cubic millimeters)
@@ -46,13 +47,30 @@ Moments of inertia (L) taken at the center of mass and aligned with the output c
 
 Moments of inertia (I) taken at the output coordinate system:
 
-|dimension |x                |y                |z                |
-|----------|-----------------|-----------------|-----------------|
-|x         |Ixx = 8641352.61 |Ixy = 186854.01  |Ixz = -236086.43 |
-|y         |Iyx = 186854.01  |Iyy = 5401935.31 |Iyz = -2930733.77|
-|z         |Izx = -236086.43 |Izy = -2930733.77|Izz = 3313125.21 |
-|(units)   |(grams * square millimeters)       |                 |
+|dimension |x                 |y                 |z                |
+|----------|------------------|------------------|-----------------|
+|x         |Ixx = 8641352.61  |Ixy = 186854.01   |Ixz = -236086.43 |
+|y         |Iyx = 186854.01   |Iyy = 5401935.31  |Iyz = -2930733.77|
+|z         |Izx = -236086.43  |Izy = -2930733.77 |Izz = 3313125.21 |
+|(units)   |(grams * square millimeters)         |                 |
 
+
+
+|dimension |x                 |y                 |z                |
+|----------|------------------|------------------|-----------------|
+|x         |Jxx = 17376080    |Jxy = 291149      |Jxz = -374467    |
+|y         |Jyx = 291149      |Jyy = 11000340    |Jyz = -548255    |
+|z         |Jzx = -374467     |Jzy = -5482855    |Jzz = 6498903    |
+|(units)   |(grams * square millimeters *(1e-7)) |                 |
+
+```diff
+- text in red
++ text in green
+! text in orange
+still orange?
+# text in gray
+@@ text in purple (and bold)@@
+```
 
 ### **Link2**:
 One of the components requires updating. This may cause the mass properties calculation to be out of date
@@ -119,4 +137,4 @@ Homa Alemzadeh et al.
 
 - Melody Su (yhsu83@uw.edu, msu@mtholyoke.edu)
 - Andrew Lewis (alewi@uw.edu)
-
+- Yangming Li (Yangming.Li@rit.edu)
