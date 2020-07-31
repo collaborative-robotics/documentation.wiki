@@ -45,7 +45,7 @@ Moments of inertia (L) taken at the center of mass and aligned with the output c
 |(units)   |(grams * square millimeters)       |               |	
 
 
-Moments of inertia (I) taken at the output coordinate system:
+Inertia matrix (I) taken at the output coordinate system. Note that Ixx, Iyy, and Izz are the moments of inertia with respect to the x, y and z axis, which are always positive. The quantities Ixy, Ixz, Iyx, Iyz, Izx and Izy are products of inertia. They can be positive, negative, or zero. (Refer to page 2 of [5] for details)
 
 |dimension |x                 |y                 |z                |
 |----------|------------------|------------------|-----------------|
@@ -55,12 +55,10 @@ Moments of inertia (I) taken at the output coordinate system:
 |(units)   |(grams * square millimeters)         |                 |
 
 
+Below are additional parameters with variable names consistent with the dynamics equations in [4]. 
 ```diff
-# Below are additional parameters with variable names consistent with the dynamics equations in [4]. 
 # Jm = 1e-3
 # tr = 135.6566
-# start = [0, 0, -1];
-# end = [0, -cos(15*pi/180), -sin(15*pi/180)]
 # j_S_j = [5.51, -95.98, -137.81]'*0.001
 # Tens0 = 10
 
@@ -85,6 +83,9 @@ Moments of inertia (I) taken at the output coordinate system:
 # Stribeck coefficient: stribeck_coeff = 100
 # Joint limit max: qmax = pi/2 (rad)
 # Joint limit min: qmin = 0 (rad)
+# Link start Cartesian position: start = [0, 0, -1] (m)
+# Link end Cartesian position: end = [0, -cos(15*pi/180), -sin(15*pi/180)] (m)
+# Is prismatic? No.
 ```
 
 ### **Link2**:
@@ -124,13 +125,45 @@ Moments of inertia (I) taken at the output coordinate system:
 |z         |Izx = 569320.40  |Izy = 34760711.79|Izz = 34937207.20|
 |(units)   |(grams * square millimeters)       |                 |
 
+Below are additional parameters with variable names consistent with the dynamics equations in [4]. 
+```diff
+# Jm = 1e-3
+# tr = 121.5221
+# j_S_j = [-2.34, -174, -226]'*0.001
+# Tens0 = 10
+
+# The Jacobian Matrix J that projects external force to the reference coordinates:
+# |dimension |x                 |y                 |z                |
+# |----------|------------------|------------------|-----------------|
+# |x         |Jxx = 81578955    |Jxy = 772920      |Jxz = -762100    |
+# |y         |Jyx = 772920      |Jyy = 44329717    |Jyz = 37973327   |
+# |z         |Jzx = 7620100     |Jzy = 37973327    |Jzz = 37686468   |
+# |(units)   |(grams * square millimeters *(1e-7)) |                 |
+
+# Homing angle: q = pi/2
+# Rotor inertia: 0.00001 (N.m)
+# Cable stiffness: ke = 2.2e4 (N/m)
+# Damping parameters: be = 9.5 (N.s/m)
+# Capstan radius of motor: rm = 6e-3 (m)
+# Capstan radius of link:  rl = (40.85+(1.19/2))*1e-3 (m)
+# Coulomb friction coefficient for link: Fc = 0.01
+# Viscous friction coefficient for link: Fv = 2.2e-3
+# Coulomb friction coefficient for motor: Fmc = 9e-4
+# Viscous friction coefficient for motor: Fmv = 5e-4
+# Stribeck coefficient: stribeck_coeff = 100
+# Joint limit max: qmax = 2.35619 (rad)
+# Joint limit min: qmin = 0.78539 (rad)
+# Link start Cartesian position: start = [0, 0, -1] (m)
+# Link end Cartesian position: end = [0.7, 0, -1] (m)
+# Is prismatic? No.
+```
 
 ### **Link3**:
 - Coordinate system: Frame3
 - Actual mass = 406.58     (grams)
 - Center of mass = (20.01, 0.19, 12.97) mm
 
-Moments of inertia (I) taken at the output coordinate system:
+Moments of inertia (I) taken at the output coordinate system. Again, refer to page 2 in [5] for explanations about the negative values for the off diagonal terms.
 
 |dimension |x              |y                 |z             |
 |----------|---------------|------------------|--------------|
@@ -140,6 +173,39 @@ Moments of inertia (I) taken at the output coordinate system:
 |(units)   |(grams * square millimeters)      |              |
 
 
+Below are additional parameters with variable names consistent with the dynamics equations in [4]. 
+```diff
+# Jm = 1e-3
+# tr = 2158.6
+# j_S_j = [-20.01,0.19,-12.97]'*0.001
+# Tens0 = 10
+
+# The Jacobian Matrix J that projects external force to the reference coordinates:
+# |dimension |x                 |y                 |z                |
+# |----------|------------------|------------------|-----------------|
+# |x         |Jxx = 2908131     |Jxy = -1085       |Jxz = -66027     |
+# |y         |Jyx = -1085       |Jyy = 3009048     |Jyz = -8871      |
+# |z         |Jzx = -66027      |Jzy = -8871       |Jzz = 355197     |
+# |(units)   |(grams * square millimeters *(1e-7)) |                 |
+
+# Homing angle: q = -0.15
+# Rotor inertia: 0.00001 (N.m)
+# Cable stiffness: ke = 2.2e4 (N/m)
+# Damping parameters: be = 9.5 (N.s/m)
+# Capstan radius of motor: rm = 4.7e-3 (m)
+# Capstan radius of link:  rl = 4.7e-3 (m)
+# Coulomb friction coefficient for link: Fc = 0.01
+# Viscous friction coefficient for link: Fv = 2.2e-3
+# Coulomb friction coefficient for motor: Fmc = 9e-4
+# Viscous friction coefficient for motor: Fmv = 5e-4
+# Stribeck coefficient: stribeck_coeff = 0
+# Joint limit max: qmax = 0.01 (rad)
+# Joint limit min: qmin = -0.23 (rad)
+# Link start Cartesian position: start = [0, 0, 0] (m)
+# Link end Cartesian position: end = [0, 0, -0.6] (m)
+# Is prismatic? Yes.
+```
+
 ### **Resources**:
 The information above is the original RAVEN-II dynamics parameter dataset. Below are research applications that extend from the dataset and provide further insights into the RAVEN-II dynamics.
 
@@ -148,6 +214,7 @@ The information above is the original RAVEN-II dynamics parameter dataset. Below
 [3] [raven2_sim](https://github.com/UVA-DSA/raven2_sim) - a RAVEN-II simulator with no robotic software dependencies: 	
 Homa Alemzadeh et al.
 [4] Dynamic modeling of cable driven elongated surgical instruments for sensorless grip force estimation: Yangming Li et al. ([link here](https://ieeexplore.ieee.org/abstract/document/7487605))
+[5] 3D Rigid Body Dynamics: The Inertia Tensor ([link here] (https://ocw.mit.edu/courses/aeronautics-and-astronautics/16-07-dynamics-fall-2009/lecture-notes/MIT16_07F09_Lec26.pdf))
 
 ### **Authors**:
 
