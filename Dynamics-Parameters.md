@@ -210,11 +210,15 @@ Below are additional parameters with variable names consistent with the dynamics
 The information above is the original RAVEN-II dynamics parameter dataset. Below are research applications that extend from the dataset and provide further insights into the RAVEN-II dynamics.
 
 [1] Increasing Precision of the Raven-II Surgical Robot by Applying Cascade Control: Kim Schwaner et al. ([link here](https://ieeexplore.ieee.org/abstract/document/8664821))
+
 [2] [AMBF simulator](https://github.com/WPI-AIM/ambf) - raven blender model: Adnan Munawar et al. ([link here](https://github.com/WPI-AIM/ambf/blob/master/ambf_models/descriptions/multi-bodies/robots/blender-raven2.yaml))
+
 [3] [raven2_sim](https://github.com/UVA-DSA/raven2_sim) - a RAVEN-II simulator with no robotic software dependencies: 	
 Homa Alemzadeh et al.
+
 [4] Dynamic modeling of cable driven elongated surgical instruments for sensorless grip force estimation: Yangming Li et al. ([link here](https://ieeexplore.ieee.org/abstract/document/7487605))
-[5] 3D Rigid Body Dynamics: The Inertia Tensor ([link here] (https://ocw.mit.edu/courses/aeronautics-and-astronautics/16-07-dynamics-fall-2009/lecture-notes/MIT16_07F09_Lec26.pdf))
+
+[5] 3D Rigid Body Dynamics: The Inertia Tensor ([link here](https://ocw.mit.edu/courses/aeronautics-and-astronautics/16-07-dynamics-fall-2009/lecture-notes/MIT16_07F09_Lec26.pdf))
 
 ### **Authors**:
 
