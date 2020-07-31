@@ -55,21 +55,36 @@ Moments of inertia (I) taken at the output coordinate system:
 |(units)   |(grams * square millimeters)         |                 |
 
 
-
-|dimension |x                 |y                 |z                |
-|----------|------------------|------------------|-----------------|
-|x         |Jxx = 17376080    |Jxy = 291149      |Jxz = -374467    |
-|y         |Jyx = 291149      |Jyy = 11000340    |Jyz = -548255    |
-|z         |Jzx = -374467     |Jzy = -5482855    |Jzz = 6498903    |
-|(units)   |(grams * square millimeters *(1e-7)) |                 |
-
 ```diff
-- text in red + text in green
+# Below are additional parameters with variable names consistent with the dynamics equations in [4]. 
+# Jm = 1e-3
+# tr = 135.6566
+# start = [0, 0, -1];
+# end = [0, -cos(15*pi/180), -sin(15*pi/180)]
+# j_S_j = [5.51, -95.98, -137.81]'*0.001
+# Tens0 = 10
 
-! text in orange
-still orange?
-# text in gray
-@@ text in purple (and bold)@@
+# The Jacobian Matrix J that projects external force to the reference coordinates:
+# |dimension |x                 |y                 |z                |
+# |----------|------------------|------------------|-----------------|
+# |x         |Jxx = 17376080    |Jxy = 291149      |Jxz = -374467    |
+# |y         |Jyx = 291149      |Jyy = 11000340    |Jyz = -548255    |
+# |z         |Jzx = -374467     |Jzy = -5482855    |Jzz = 6498903    |
+# |(units)   |(grams * square millimeters *(1e-7)) |                 |
+
+# Homing angle: q = pi/6
+# Rotor inertia: 0.00001 (N.m)
+# Cable stiffness: ke = 2.2e4 (N/m)
+# Damping parameters: be = 9.5 (N.s/m)
+# Capstan radius of motor: rm = 6e-3 (m)
+# Capstan radius of link:  rl = (62.5+(1.19/2))*1e-3 (m)
+# Coulomb friction coefficient for link: Fc = 0.01
+# Viscous friction coefficient for link: Fv = 2.2e-3
+# Coulomb friction coefficient for motor: Fmc = 9e-4
+# Viscous friction coefficient for motor: Fmv = 5e-4
+# Stribeck coefficient: stribeck_coeff = 100
+# Joint limit max: qmax = pi/2 (rad)
+# Joint limit min: qmin = 0 (rad)
 ```
 
 ### **Link2**:
@@ -128,10 +143,11 @@ Moments of inertia (I) taken at the output coordinate system:
 ### **Resources**:
 The information above is the original RAVEN-II dynamics parameter dataset. Below are research applications that extend from the dataset and provide further insights into the RAVEN-II dynamics.
 
-- Increasing Precision of the Raven-II Surgical Robot by Applying Cascade Control: Kim Schwaner et al. ([link here](https://ieeexplore.ieee.org/abstract/document/8664821))
-- [AMBF simulator](https://github.com/WPI-AIM/ambf) - raven blender model: Adnan Munawar et al. ([link here](https://github.com/WPI-AIM/ambf/blob/master/ambf_models/descriptions/multi-bodies/robots/blender-raven2.yaml))
-- [raven2_sim](https://github.com/UVA-DSA/raven2_sim) - a RAVEN-II simulator with no robotic software dependencies: 	
+[1] Increasing Precision of the Raven-II Surgical Robot by Applying Cascade Control: Kim Schwaner et al. ([link here](https://ieeexplore.ieee.org/abstract/document/8664821))
+[2] [AMBF simulator](https://github.com/WPI-AIM/ambf) - raven blender model: Adnan Munawar et al. ([link here](https://github.com/WPI-AIM/ambf/blob/master/ambf_models/descriptions/multi-bodies/robots/blender-raven2.yaml))
+[3] [raven2_sim](https://github.com/UVA-DSA/raven2_sim) - a RAVEN-II simulator with no robotic software dependencies: 	
 Homa Alemzadeh et al.
+[4] Dynamic modeling of cable driven elongated surgical instruments for sensorless grip force estimation: Yangming Li et al. ([link here](https://ieeexplore.ieee.org/abstract/document/7487605))
 
 ### **Authors**:
 
