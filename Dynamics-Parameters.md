@@ -64,8 +64,8 @@ Moments of inertia (I) taken at the output coordinate system:
 |(units)   |(grams * square millimeters *(1e-7)) |                 |
 
 ```diff
-- text in red
-+ text in green
+- text in red + text in green
+
 ! text in orange
 still orange?
 # text in gray
