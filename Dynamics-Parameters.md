@@ -82,6 +82,99 @@ Offset friction(F<sub>o</sub>) = 0.0038872<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
 **I<sub>xx</sub>**: 6.97⋅10<sup>−5</sup>  |  **I<sub>xy</sub>**: −3.6⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −1.23⋅10<sup>−5</sup>  | **I<sub>yy</sub>**: 2.58⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.11⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 8.07⋅10<sup>−5</sup>
 ***
+
+***
+# Master Tool Manipulator (MTM) arm :
+### **Link 1**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.048851<br />
+Viscous friction(F<sub>v</sub>) = 0.0490775<br />
+Offset friction(F<sub>o</sub>) = −0.059371<br />
+**mass(kg)**: 7.9205524<br />
+**Center of Mass**: [0.0, 0.0, 0.1475298]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 20.0328015  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 20.0328015  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: -8.0⋅10<sup>-7</sup><br />
+***
+### **Link 2**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0317147<br />
+Viscous friction(F<sub>v</sub>) = 0.0925067<br />
+Offset friction(F<sub>o</sub>) = −0.3000007<br />
+**mass(kg)**: 10.9839011<br />
+**Center of Mass**: [−0.0037064, −0.0011631, 0.0282467]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 0.0191505  |  **I<sub>xy</sub>**: −0.0029393  |  **I<sub>xz</sub>**: −0.0003536  | **I<sub>yy</sub>**: 0.0006272  | **I<sub>yz</sub>**: −0.0022588  | **I<sub>zz</sub>**: 0.0192754<br />
+***
+### **Link 3**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0018543<br />
+Viscous friction(F<sub>v</sub>) = 0.0091921<br />
+Offset friction(F<sub>o</sub>) = 0.0481495<br />
+**mass(kg)**: 0.8122158<br />
+**Center of Mass**: [−0.1397595, −0.0300011, −0.030025]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 0.0071813  |  **I<sub>xy</sub>**: −0.0006232  |  **I<sub>xz</sub>**: 0.0117288  | **I<sub>yy</sub>**: 0.0261615  | **I<sub>yz</sub>**: 0.0003851  | **I<sub>zz</sub>**: 0.019021
+***
+### **Link 4**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0432045<br />
+Viscous friction(F<sub>v</sub>) = 0.0619387<br />
+Offset friction(F<sub>o</sub>) = −0.3000007<br />
+**mass(kg)**: 10.0000001<br />
+**Center of Mass**: [0.0301125, −0.0033478, 0.0011687]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 0.0026841  |  **I<sub>xy</sub>**: −0.0002349  |  **I<sub>xz</sub>**: 0.004443  | **I<sub>yy</sub>**: 0.0098409  | **I<sub>yz</sub>**: 0.0001459  | **I<sub>zz</sub>**: 0.0071718
+***
+### **Link 5**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0018543<br />
+Viscous friction(F<sub>v</sub>) = 0.0091921<br />
+Offset friction(F<sub>o</sub>) = −0.0481495<br />
+**mass(kg)**: 0.9964826<br />
+**Center of Mass**: [−0.0200044, 0.0199996, −0.0499997]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 0.0191021  |  **I<sub>xy</sub>**: −0.0029318  |  **I<sub>xz</sub>**: −0.0003526  | **I<sub>yy</sub>**: 0.0006262  | **I<sub>yz</sub>**: −0.002253  | **I<sub>zz</sub>**: 0.0192267
+***
+### **Link 6**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0287844<br />
+Viscous friction(F<sub>v</sub>) = 0.0048418<br />
+Offset friction(F<sub>o</sub>) = −0.1492096<br />
+**mass(kg)**: 0.2077769<br />
+**Center of Mass**: [0.0006989, −0.0673588, −0.1500229]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 0.003407  |  **I<sub>xy</sub>**: −3.49⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: 0.000484  | **I<sub>yy</sub>**: 0.0032076  | **I<sub>yz</sub>**: 0.0011393  | **I<sub>zz</sub>**: −0.0002048
+***
+### **Link 7**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0069851<br />
+Viscous friction(F<sub>v</sub>) = 0.0006978<br />
+Offset friction(F<sub>o</sub>) = −0.0027382<br />
+**mass(kg)**: 0.0659998<br />
+**Center of Mass**: [−0.0076644, −0.099978, −0.0924839]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: −0.0005099  |  **I<sub>xy</sub>**: 0.0001881  |  **I<sub>xz</sub>**: 0.0001365  | **I<sub>yy</sub>**: −0.0003694  | **I<sub>yz</sub>**: 6.68⋅10<sup>−5</sup>  | **I<sub>zz</sub>**: −0.000479
+***
+### **Link 8**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0018971<br />
+Viscous friction(F<sub>v</sub>) = 0.0022789<br />
+Offset friction(F<sub>o</sub>) = 0.0045929<br />
+**mass(kg)**: 0.0499978<br />
+**Center of Mass**: [0.0636551, 0.0028931, −0.0732851]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: −0.0001555  |  **I<sub>xy</sub>**: −5.47⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −0.000104  | **I<sub>yy</sub>**: −0.0002185  | **I<sub>yz</sub>**: −9.8⋅10<sup>−6</sup>  | **I<sub>zz</sub>**: 1.17⋅10<sup>−5</sup>
+***
+### **Link 9**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0018971<br />
+Viscous friction(F<sub>v</sub>) = 0.0022789<br />
+Offset friction(F<sub>o</sub>) = 0.0045929<br />
+**mass(kg)**: 0.0499978<br />
+**Center of Mass**: [0.0636551, 0.0028931, −0.0732851]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: −1.3⋅10<sup>-6</sup>  |  **I<sub>xy</sub>**: 8.4⋅10<sup>−6</sup>  |  **I<sub>xz</sub>**: −6.4⋅10<sup>-6</sup>  | **I<sub>yy</sub>**: −5.5⋅10<sup>-5</sup>  | **I<sub>yz</sub>**: −8.5⋅10<sup>−6</sup>  | **I<sub>zz</sub>**: -5.89⋅10<sup>−5</sup>
+***
 ## RAVEN-II 
 
 This is the RAVEN-II surgical robot system. Click [here](https://github.com/uw-biorobotics/raven2) to access the RAVEN source code GitHub page. For more information, visit the University of Washington Biotobotics Laboratory Webpage [here](http://brl.ee.washington.edu/category/surgical-robotics/raven/) and the Applied Dexterity company page [here](http://applieddexterity.com/). 
