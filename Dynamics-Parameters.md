@@ -1,6 +1,7 @@
 This Wiki page documents the dynamics parameters for dVRK and RAVEN-II surgical robot systems.
 
 ## dVRK
+# Patient Side Manipulator (PSM) arm :
 ### **Link 1**:
 **Friction**: <br />
 Coulomb friction(F<sub>c</sub>) = 0.050003<br />
