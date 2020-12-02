@@ -167,11 +167,11 @@ Offset friction(F<sub>o</sub>) = 0.0045929<br />
 ***
 ### **Link 9**:
 **Friction**: <br />
-Coulomb friction(F<sub>c</sub>) = 0.0018971<br />
-Viscous friction(F<sub>v</sub>) = 0.0022789<br />
-Offset friction(F<sub>o</sub>) = 0.0045929<br />
-**mass(kg)**: 0.0499978<br />
-**Center of Mass**: [0.0636551, 0.0028931, −0.0732851]<br />
+Coulomb friction(F<sub>c</sub>) = 0.0011894<br />
+Viscous friction(F<sub>v</sub>) = 0.0001006<br />
+Offset friction(F<sub>o</sub>) = 0.0002319<br />
+**mass(kg)**: 0.0199972<br />
+**Center of Mass**: [0.1003794, 0.0005238, 0.0007459]<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
 **I<sub>xx</sub>**: −1.3⋅10<sup>-6</sup>  |  **I<sub>xy</sub>**: 8.4⋅10<sup>−6</sup>  |  **I<sub>xz</sub>**: −6.4⋅10<sup>-6</sup>  | **I<sub>yy</sub>**: −5.5⋅10<sup>-5</sup>  | **I<sub>yz</sub>**: −8.5⋅10<sup>−6</sup>  | **I<sub>zz</sub>**: -5.89⋅10<sup>−5</sup>
 ***
