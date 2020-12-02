@@ -1,3 +1,35 @@
+<!--ts-->
+      * [dVRK](#dvrk)
+   * [Patient Side Manipulator (PSM) arm :](#patient-side-manipulator-psm-arm-)
+         * [<strong>Link 1</strong>:](#link-1)
+         * [<strong>Link 2</strong>:](#link-2)
+         * [<strong>Link 3</strong>:](#link-3)
+         * [<strong>Link 4</strong>:](#link-4)
+         * [<strong>Link 5</strong>:](#link-5)
+         * [<strong>Link 6</strong>:](#link-6)
+         * [<strong>Link 7</strong>:](#link-7)
+         * [<strong>Link 8</strong>:](#link-8)
+   * [Master Tool Manipulator (MTM) arm :](#master-tool-manipulator-mtm-arm-)
+         * [<strong>Link 1</strong>:](#link-1-1)
+         * [<strong>Link 2</strong>:](#link-2-1)
+         * [<strong>Link 3</strong>:](#link-3-1)
+         * [<strong>Link 4</strong>:](#link-4-1)
+         * [<strong>Link 5</strong>:](#link-5-1)
+         * [<strong>Link 6</strong>:](#link-6-1)
+         * [<strong>Link 7</strong>:](#link-7-1)
+         * [<strong>Link 8</strong>:](#link-8-1)
+         * [<strong>Link 9</strong>:](#link-9)
+      * [RAVEN-II](#raven-ii)
+         * [<strong>Link1</strong>:](#link1)
+         * [<strong>Link2</strong>:](#link2)
+         * [<strong>Link3</strong>:](#link3)
+         * [<strong>Resources</strong>:](#resources)
+         * [<strong>Authors</strong>:](#authors)
+
+<!-- Added by: anton, at:  -->
+
+<!--te-->
+
 This Wiki page documents the dynamics parameters for dVRK and RAVEN-II surgical robot systems.
 
 ## dVRK
