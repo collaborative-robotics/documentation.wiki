@@ -1,6 +1,6 @@
 <!--ts-->
-      * [dVRK](#dvrk)
-   * [Patient Side Manipulator (PSM) arm :](#patient-side-manipulator-psm-arm-)
+   * [dVRK](#dvrk)
+      * [Patient Side Manipulator (PSM) arm :](#patient-side-manipulator-psm-arm-)
          * [<strong>Link 1</strong>:](#link-1)
          * [<strong>Link 2</strong>:](#link-2)
          * [<strong>Link 3</strong>:](#link-3)
@@ -9,7 +9,7 @@
          * [<strong>Link 6</strong>:](#link-6)
          * [<strong>Link 7</strong>:](#link-7)
          * [<strong>Link 8</strong>:](#link-8)
-   * [Master Tool Manipulator (MTM) arm :](#master-tool-manipulator-mtm-arm-)
+      * [Master Tool Manipulator (MTM) arm :](#master-tool-manipulator-mtm-arm-)
          * [<strong>Link 1</strong>:](#link-1-1)
          * [<strong>Link 2</strong>:](#link-2-1)
          * [<strong>Link 3</strong>:](#link-3-1)
@@ -19,7 +19,7 @@
          * [<strong>Link 7</strong>:](#link-7-1)
          * [<strong>Link 8</strong>:](#link-8-1)
          * [<strong>Link 9</strong>:](#link-9)
-      * [RAVEN-II](#raven-ii)
+   * [RAVEN-II](#raven-ii)
          * [<strong>Link1</strong>:](#link1)
          * [<strong>Link2</strong>:](#link2)
          * [<strong>Link3</strong>:](#link3)
@@ -32,8 +32,10 @@
 
 This Wiki page documents the dynamics parameters for dVRK and RAVEN-II surgical robot systems.
 
-## dVRK
-# Patient Side Manipulator (PSM) arm :
+# dVRK
+
+## Patient Side Manipulator (PSM) arm :
+
 ### **Link 1**:
 **Friction**: <br />
 Coulomb friction(F<sub>c</sub>) = 0.050003<br />
@@ -116,7 +118,7 @@ Offset friction(F<sub>o</sub>) = 0.0038872<br />
 ***
 
 ***
-# Master Tool Manipulator (MTM) arm :
+## Master Tool Manipulator (MTM) arm :
 ### **Link 1**:
 **Friction**: <br />
 Coulomb friction(F<sub>c</sub>) = 0.048851<br />
@@ -207,7 +209,8 @@ Offset friction(F<sub>o</sub>) = 0.0002319<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
 **I<sub>xx</sub>**: −1.3⋅10<sup>-6</sup>  |  **I<sub>xy</sub>**: 8.4⋅10<sup>−6</sup>  |  **I<sub>xz</sub>**: −6.4⋅10<sup>-6</sup>  | **I<sub>yy</sub>**: −5.5⋅10<sup>-5</sup>  | **I<sub>yz</sub>**: −8.5⋅10<sup>−6</sup>  | **I<sub>zz</sub>**: -5.89⋅10<sup>−5</sup>
 ***
-## RAVEN-II 
+
+# RAVEN-II 
 
 This is the RAVEN-II surgical robot system. Click [here](https://github.com/uw-biorobotics/raven2) to access the RAVEN source code GitHub page. For more information, visit the University of Washington Biotobotics Laboratory Webpage [here](http://brl.ee.washington.edu/category/surgical-robotics/raven/) and the Applied Dexterity company page [here](http://applieddexterity.com/). 
 
