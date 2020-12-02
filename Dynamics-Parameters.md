@@ -56,12 +56,21 @@ Offset friction(F<sub>o</sub>) = 0.0<br />
 Coulomb friction(F<sub>c</sub>) = 0.0<br />
 Viscous friction(F<sub>v</sub>) = 0.0<br />
 Offset friction(F<sub>o</sub>) = 0.0<br />
-**mass(kg)**: 0.1000014<br />
-**Center of Mass**: [0.0293552, −7.0⋅10<sup>−7</sup>, −0.0500018]<br />
+**mass(kg)**: 0.5000069<br />
+**Center of Mass**: [-0.02, 0.0455733, −0.1400001]<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
 **I<sub>xx</sub>**: 6.96⋅10<sup>−5</sup>  |  **I<sub>xy</sub>**: −3.58⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −1.19⋅10<sup>−5</sup>  | **I<sub>yy</sub>**: 2.61⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.06⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 8.04⋅10<sup>−5</sup>
 ***
-
+### **Link 7**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.4475953<br />
+Viscous friction(F<sub>v</sub>) = 1.2035645<br />
+Offset friction(F<sub>o</sub>) = 0.0038872<br />
+**mass(kg)**: 0.3630268<br />
+**Center of Mass**: [−0.0199936, −0.0199883, 0.0995037]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 6.9⋅10<sup>−5</sup>  |  **I<sub>xy</sub>**: −3.58⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −1.2⋅10<sup>−5</sup>  | **I<sub>yy</sub>**: 2.54⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.07⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 8.02⋅10<sup>−5</sup>
+***
 ## RAVEN-II 
 
 This is the RAVEN-II surgical robot system. Click [here](https://github.com/uw-biorobotics/raven2) to access the RAVEN source code GitHub page. For more information, visit the University of Washington Biotobotics Laboratory Webpage [here](http://brl.ee.washington.edu/category/surgical-robotics/raven/) and the Applied Dexterity company page [here](http://applieddexterity.com/). 
