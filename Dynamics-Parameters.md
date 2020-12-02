@@ -1,29 +1,66 @@
 This Wiki page documents the dynamics parameters for dVRK and RAVEN-II surgical robot systems.
 
 ## dVRK
-### **Link1**:
+### **Link 1**:
 **Friction**: <br />
 Coulomb friction(F<sub>c</sub>) = 0.050003<br />
 Viscous friction(F<sub>v</sub>) = 0.0905326<br />
 Offset friction(F<sub>o</sub>) = −0.3000027<br />
-**mass**:6.0667823<br />
+**mass(kg)**: 6.0667823<br />
 **Center of Mass**: [0.0006075, 0.0, 0.0121153]<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
-**I<sub>xx</sub>**: 1.3183907  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.73⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: 1.3183903
+**I<sub>xx</sub>**: 1.3183907  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.73⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: 1.3183903<br />
 ***
-### **Link2**:
+### **Link 2**:
 **Friction**: <br />
 Coulomb friction(F<sub>c</sub>) = 0.0668202<br />
 Viscous friction(F<sub>v</sub>) = 0.2180617<br />
 Offset friction(F<sub>o</sub>) = 0.1419199<br />
-**mass(kg)**:10.0001371<br />
-**Center of Mass**: [0.0006075, 0.0, 0.0121153]<br />
+**mass(kg)**: 10.0001371<br />
+**Center of Mass**: [0.0110856, 0.0195141, −0.0721861]<br />
 **Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
-**I<sub>xx</sub>**: 1.3183907  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.73⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: 1.3183903
+**I<sub>xx</sub>**: 0.0044209  |  **I<sub>xy</sub>**: 0.0090817  |  **I<sub>xz</sub>**: −0.0040484  | **I<sub>yy</sub>**: 0.0235898  | **I<sub>yz</sub>**: 0.0015899  | **I<sub>zz</sub>**: 0.0265699<br />
 ***
-
-
-
+### **Link 3**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0<br />
+Viscous friction(F<sub>v</sub>) = 0.0<br />
+Offset friction(F<sub>o</sub>) = 0.0<br />
+**mass(kg)**: 2.956747<br />
+**Center of Mass**: [−0.0173905, 0.1752131, −0.0199989]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 90.0948873  |  **I<sub>xy</sub>**: 2.4⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: 4⋅10<sup>−7</sup>  | **I<sub>yy</sub>**: 3.61⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 2.87⋅10<sup>−5</sup>  | **I<sub>zz</sub>**: 90.0948874
+***
+### **Link 4**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0<br />
+Viscous friction(F<sub>v</sub>) = 0.0<br />
+Offset friction(F<sub>o</sub>) = 0.0<br />
+**mass(kg)**: 0.4796773<br />
+**Center of Mass**: [−0.0299994, 0.2978392, 0.030008]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 37.04596  |  **I<sub>xy</sub>**: 1.0⋅10<sup>−7</sup>  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.69⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.0⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 37.04596
+***
+### **Link 5**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0<br />
+Viscous friction(F<sub>v</sub>) = 0.0<br />
+Offset friction(F<sub>o</sub>) = 0.0<br />
+**mass(kg)**: 0.1000014<br />
+**Center of Mass**: [0.0293552, −7.0⋅10<sup>−7</sup>, −0.0500018]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 6.94⋅10<sup>−5</sup>  |  **I<sub>xy</sub>**: −3.59⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −1.2⋅10<sup>−5</sup>  | **I<sub>yy</sub>**: 2.56⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.07⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 8.04⋅10<sup>−5</sup>
+***
+### **Link 6**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0<br />
+Viscous friction(F<sub>v</sub>) = 0.0<br />
+Offset friction(F<sub>o</sub>) = 0.0<br />
+**mass(kg)**: 0.1000014<br />
+**Center of Mass**: [0.0293552, −7.0⋅10<sup>−7</sup>, −0.0500018]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 6.96⋅10<sup>−5</sup>  |  **I<sub>xy</sub>**: −3.58⋅10<sup>−5</sup>  |  **I<sub>xz</sub>**: −1.19⋅10<sup>−5</sup>  | **I<sub>yy</sub>**: 2.61⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: -2.06⋅10<sup>−7</sup>  | **I<sub>zz</sub>**: 8.04⋅10<sup>−5</sup>
+***
 
 ## RAVEN-II 
 
