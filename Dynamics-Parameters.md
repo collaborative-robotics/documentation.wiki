@@ -1,6 +1,26 @@
 This Wiki page documents the dynamics parameters for dVRK and RAVEN-II surgical robot systems.
 
 ## dVRK
+### **Link1**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.050003<br />
+Viscous friction(F<sub>v</sub>) = 0.0905326<br />
+Offset friction(F<sub>o</sub>) = −0.3000027<br />
+**mass**:6.0667823<br />
+**Center of Mass**: [0.0006075, 0.0, 0.0121153]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 1.3183907  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.73⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: 1.3183903
+***
+### **Link2**:
+**Friction**: <br />
+Coulomb friction(F<sub>c</sub>) = 0.0668202<br />
+Viscous friction(F<sub>v</sub>) = 0.2180617<br />
+Offset friction(F<sub>o</sub>) = 0.1419199<br />
+**mass(kg)**:10.0001371<br />
+**Center of Mass**: [0.0006075, 0.0, 0.0121153]<br />
+**Moments of inertia (I)** taken at the center of mass and aligned with the output coordinate system:<br />
+**I<sub>xx</sub>**: 1.3183907  |  **I<sub>xy</sub>**: 0.0  |  **I<sub>xz</sub>**: 0.0  | **I<sub>yy</sub>**: 3.73⋅10<sup>−5</sup>  | **I<sub>yz</sub>**: 0.0  | **I<sub>zz</sub>**: 1.3183903
+***
 
 
 
