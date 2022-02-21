@@ -154,7 +154,7 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
    * `effort` should be provided if the low-level controller has torque sensors or current feedback per joints.
 
 ### `measured_cp`, measured cartesian position
- * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html)
+ * **Payload:** [geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html) (⚠️  before 01/2022 payload was [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html), see [#1](/collaborative-robotics/documentation/issues/1))
  * **Specification:**
    * `time header.stamp`: time of measurement, if the measured cartesian position is based on a measured joint position, the time stamp should be the same as `measured_js` [_required_]
    * `string header.frame_id`: reference frame [_required_]
@@ -211,7 +211,7 @@ Since it is not necessary to keep publishing invalid data, it is recommended to 
 
 
 ### `setpoint_cp`, cartesian position setpoint (low-level controller)
- * **Payload:** [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html)
+ * **Payload:** [geometry_msgs/PoseStamped](http://docs.ros.org/api/geometry_msgs/html/msg/PoseStamped.html) (⚠️  before 01/2022 payload was [geometry_msgs/TransformStamped](http://docs.ros.org/api/geometry_msgs/html/msg/TransformStamped.html), see [#1](/collaborative-robotics/documentation/issues/1))
  * **Specification:**
    * `time header.stamp`: see `setpoint_js` [_required_]
    * `string header.frame_id`: reference frame [_required_]
