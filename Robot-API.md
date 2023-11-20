@@ -15,7 +15,7 @@ The initial use cases were motivated by the Raven II and da Vinci Research Kit (
   * Teleoperation over high-speed links, for example when leader and follower are controlled from same computer or from computers with high-speed local connection
   * Teleoperation with lower-quality channels, such as over the Internet. These may have lower bandwidth and/or significant latency.
 * Autonomous (CNC-style) motion on the follower robot
-* Virtual fixtures on the master robot
+* Virtual fixtures on the leader robot
 
 ## Robot API Specification
 
