@@ -11,10 +11,10 @@ This page documents the Robot API. It is not necessary for robots to support all
 
 ## Use Cases
 The initial use cases were motivated by the Raven II and da Vinci Research Kit (dVRK), which are telerobotic systems primarily used for research in medical applications. However, it also encompasses teleoperation or cooperative (hands-on) control of other robot systems, including typical industrial robots. It is not intended for mobile robots. Typical use cases include:
-* Teleoperation with or without force feedback, using any master input device to teleoperate any slave robot
-  * Teleoperation over high-speed links, for example when master and slave are controlled from same computer or from computers with high-speed local connection
+* Teleoperation with or without force feedback, using any input device (leader) to teleoperate any follower robot
+  * Teleoperation over high-speed links, for example when leader and follower are controlled from same computer or from computers with high-speed local connection
   * Teleoperation with lower-quality channels, such as over the Internet. These may have lower bandwidth and/or significant latency.
-* Autonomous (CNC-style) motion on the slave robot
+* Autonomous (CNC-style) motion on the follower robot
 * Virtual fixtures on the master robot
 
 ## Robot API Specification
